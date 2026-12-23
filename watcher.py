@@ -6,6 +6,7 @@ infinite-scrolls to load every card, keys items by full URL slug (not company ID
 both new open listings and Under Scrutiny / Closed -> Apply Now transitions.
 """
 
+
 from __future__ import annotations
 
 import argparse
