@@ -1,6 +1,9 @@
 name: VTU Internyet Watcher
 
 on:
+  push:
+    paths-ignore:
+      - seen.json
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
