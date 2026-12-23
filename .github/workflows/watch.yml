@@ -6,59 +6,64 @@ on:
       - seen.json
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
-    - cron: "2-59/10 * * * *"
+    - cron: "17,47 * * * *"
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
-  check:
+  watch:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+      USE_PLAYWRIGHT: "true"
+      ALLOWED_TYPES: free,stipend
+      LOCATION_KEYWORDS: bengaluru,bangalore,remote,hybrid
+      INCLUDE_UNSPECIFIED_LOCATION: "true"
+      DOMAIN_KEYWORDS: ""
+      NOTIFY_ON_SCRUTINY: "false"
+      MAX_PAGES: "10"
+      STATE_FILE: seen.json
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install dependencies
         run: pip install -r requirements.txt
-
       - name: Cache Playwright browsers
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-
-      - name: Install Chromium for Playwright
+      - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-
-      - name: Run watcher once
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          USE_PLAYWRIGHT: "true"
-          ALLOWED_TYPES: free,stipend
-          LOCATION_KEYWORDS: bengaluru,bangalore,remote,hybrid
-          INCLUDE_UNSPECIFIED_LOCATION: "true"
-          DOMAIN_KEYWORDS: ""
-          NOTIFY_ON_SCRUTINY: "false"
-          MAX_PAGES: "10"
-          STATE_FILE: seen.json
-        run: python watcher.py --once
-
-      - name: Commit updated state if changed
+      - name: Watch loop (checks every 3 min for ~5 hours, then relaunches itself)
         run: |
-          if [ -f seen.json ] && [ -n "$(git status --porcelain seen.json)" ]; then
-            git config user.name "internyet-bot"
-            git config user.email "internyet-bot@users.noreply.github.com"
-            git add seen.json
-            git commit -m "chore: update seen internships" || true
-            git push || true
-          fi
+          set +e
+          END=$((SECONDS + 18000))
+          PAGE_N=0
+          while [ $SECONDS -lt $END ]; do
+            PAGE_N=$((PAGE_N + 1))
+            echo "=== run $PAGE_N at $(date -u) ==="
+            python watcher.py --once
+            if [ -f seen.json ] && [ -n "$(git status --porcelain seen.json)" ]; then
+              git config user.name "internyet-bot"
+              git config user.email "internyet-bot@users.noreply.github.com"
+              git add seen.json
+              git commit -m "chore: update seen internships" || true
+              git pull --rebase origin main || true
+              git push || true
+            fi
+            sleep 180
+          done
+          echo "=== 5-hour window done; dispatching next run ==="
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/watch.yml/dispatches" -d "{\"ref\":\"main\"}"
