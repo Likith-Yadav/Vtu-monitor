@@ -95,29 +95,33 @@ def strip_html(html_text: str) -> str:
     return soup.get_text("\n")
 
 
-def send_telegram(message_html: str) -> bool:
+def send_telegram(message_html: str, reply_markup: Optional[dict] = None) -> bool:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         log.info("Telegram not configured; skipping Telegram alert.")
         return False
 
+    chat_ids = [c.strip() for c in re.split(r"[\s,]+", TELEGRAM_CHAT_ID) if c.strip()]
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": TELEGRAM_CHAT_ID,
-        "text": message_html,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": False,
-    }
-    try:
-        resp = requests.post(url, json=payload, timeout=15)
-        if resp.status_code != 200:
-            log.error("Telegram API error %s: %s", resp.status_code, resp.text)
-            return False
-        log.info("Telegram alert sent.")
-        return True
-    except requests.RequestException as exc:
-        log.error("Telegram request failed: %s", exc)
-        return False
-
+    any_ok = False
+    for chat_id in chat_ids:
+        payload = {
+            "chat_id": chat_id,
+            "text": message_html,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": False,
+        }
+        if reply_markup:
+            payload["reply_markup"] = reply_markup
+        try:
+            resp = requests.post(url, json=payload, timeout=15)
+            if resp.status_code != 200:
+                log.error("Telegram API error %s for chat %s: %s", resp.status_code, chat_id, resp.text)
+                continue
+            log.info("Telegram alert sent to %s.", chat_id)
+            any_ok = True
+        except requests.RequestException as exc:
+            log.error("Telegram request failed for chat %s: %s", chat_id, exc)
+    return any_ok
 
 def send_gmail(subject: str, message_html: str) -> bool:
     if not GMAIL_ADDRESS or not GMAIL_APP_PASSWORD or not ALERT_EMAIL_TO:
