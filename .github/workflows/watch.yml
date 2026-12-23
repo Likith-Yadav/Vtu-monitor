@@ -5,6 +5,12 @@ on:
     paths-ignore:
       - seen.json
   workflow_dispatch:
+    inputs:
+      test_telegram:
+        description: "Send a Telegram test message and exit"
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: "17,47 * * * *"
 
@@ -46,7 +52,12 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
+      - name: Telegram test (only if test_telegram input is true)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_telegram }}
+        run: python watcher.py --test-telegram
+
       - name: Watch loop (checks every 3 min for ~5 hours, then relaunches itself)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_telegram) }}
         run: |
           set +e
           END=$((SECONDS + 18000))

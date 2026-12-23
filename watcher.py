@@ -486,6 +486,14 @@ def matches_filters(item: dict) -> bool:
     return True
 
 
+def changed_fields(prev: dict, item: dict) -> List[str]:
+    fields = []
+    for key, label in (("title", "title"), ("location", "location"), ("mode", "mode"), ("duration", "duration"), ("deadline", "deadline"), ("stipend_or_fee", "stipend/fee"), ("type", "type")):
+        if (prev.get(key) or "") != (item.get(key) or ""):
+            fields.append(label)
+    return fields
+
+
 def format_alert(item: dict, reason: str) -> tuple[str, str]:
     tag = escape_html(item.get("type", "Unknown"))
     raw_title = item.get("title", "Untitled Role")
@@ -542,6 +550,13 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
             curr_status = item["status"]
             if prev_status in ("scrutiny", "closed", "unknown") and curr_status == "open":
                 alerts.append(format_alert(item, "NOW OPEN (WAS UNDER SCRUTINY / CLOSED)"))
+            elif prev_status == curr_status and changed_fields(prev, item):
+                what = ", ".join(changed_fields(prev, item))
+                alerts.append(format_alert(item, f"UPDATED ({what})"))
+            elif prev_status != curr_status and curr_status == "scrutiny":
+                alerts.append(format_alert(item, "MOVED TO UNDER SCRUTINY"))
+            elif prev_status != curr_status and curr_status == "open":
+                alerts.append(format_alert(item, "NOW OPEN"))
 
         state[item_id] = item
 
