@@ -17,6 +17,7 @@ import re
 import smtplib
 import sys
 import time
+from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -490,6 +491,10 @@ def matches_filters(item: dict) -> bool:
     return True
 
 
+def now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def changed_fields(prev: dict, item: dict) -> List[str]:
     fields = []
     for key, label in (("title", "title"), ("location", "location"), ("mode", "mode"), ("duration", "duration"), ("deadline", "deadline"), ("stipend_or_fee", "stipend/fee"), ("type", "type")):
@@ -541,15 +546,19 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
             continue
 
         if first_run:
+            item.setdefault("first_seen", now_iso())
             state[item_id] = item
             continue
 
         if prev is None:
+            item["first_seen"] = now_iso()
             if item["status"] == "open":
                 alerts.append(format_alert(item, "NEW INTERNSHIP OPEN"))
             elif item["status"] == "scrutiny" and NOTIFY_ON_SCRUTINY:
                 alerts.append(format_alert(item, "NEW UNDER SCRUTINY"))
         else:
+            if prev.get("first_seen"):
+                item["first_seen"] = prev["first_seen"]
             prev_status = prev.get("status", "unknown")
             curr_status = item["status"]
             if prev_status in ("scrutiny", "closed", "unknown") and curr_status == "open":

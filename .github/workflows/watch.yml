@@ -18,6 +18,10 @@ permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: vtu-watcher
+  cancel-in-progress: true
+
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -62,6 +66,8 @@ jobs:
           set +e
           END=$((SECONDS + 18000))
           PAGE_N=0
+          python bot.py &
+          BOT_PID=$!
           while [ $SECONDS -lt $END ]; do
             PAGE_N=$((PAGE_N + 1))
             echo "=== run $PAGE_N at $(date -u) ==="
@@ -76,5 +82,5 @@ jobs:
             fi
             sleep 180
           done
-          echo "=== 5-hour window done; dispatching next run ==="
-          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/watch.yml/dispatches" -d "{\"ref\":\"main\"}"
+          kill $BOT_PID 2>/dev/null || true
+          echo "=== 5-hour window done; cron will relaunch ==="
