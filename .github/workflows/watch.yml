@@ -32,12 +32,9 @@ jobs:
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-      USE_PLAYWRIGHT: "true"
       ALLOWED_TYPES: free,stipend
-      LOCATION_KEYWORDS: ""
-      INCLUDE_UNSPECIFIED_LOCATION: "false"
+      VACANCY_REQUIRED: "true"
       DOMAIN_KEYWORDS: ""
-      NOTIFY_ON_SCRUTINY: "true"
       MAX_PAGES: "10"
       STATE_FILE: seen.json
     steps:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VTU Internyet Telegram bot: shows the latest Free/Stipend listings with filter buttons."""
+"""VTU Internyet Telegram bot: latest Free/Stipend listings with filter buttons"""
 
 from __future__ import annotations
 
@@ -35,14 +35,24 @@ logging.basicConfig(
 )
 log = logging.getLogger("internyet-bot")
 
-FILTERS = {
-    "free": ("Free", {"internship_type": "Free"}),
-    "stipend": ("Stipend", {"internship_type": "Stipend"}),
-    "remote": ("Remote", {"internship_mode": "Remote"}),
-    "blr": ("Bengaluru", {"city_id": 224}),
-    "today": ("Today", {}),
+# Toggle buttons. Each key maps to a label; active filters are combined (AND).
+TOGGLES = {
+    "free": "Free",
+    "stipend": "Stipend",
+    "blr": "Bengaluru",
+    "remote": "Remote",
+    "hybrid": "Hybrid",
+    "onsite": "Onsite",
+    "ai": "AI",
+    "vac": "Vacancy",
+    "today": "Today",
 }
-DEFAULT_FILTER = "free"
+DEFAULT_TOGGLES = ("free",)
+AI_WORDS = (
+    "artificial intelligence", "machine learning", "deep learning", "data science",
+    "gen ai", "genai", " ai ", "ai/", "/ai", " ai-", "-ai", "ai,", ",ai",
+    "ml", "llm", "nlp", "computer vision", "agentic", "chatbot",
+)
 
 
 def allowed_chats() -> set:
@@ -81,37 +91,95 @@ def load_seen() -> Dict[str, dict]:
         return {}
 
 
-def fetch_latest(filters: dict, page: int = 1) -> List[dict]:
-    api_page = ((page - 1) * PER_PAGE) // PAGE_SIZE + 1
-    offset_in_page = ((page - 1) * PER_PAGE) % PAGE_SIZE
-    params = {"sort_by": "latest", "page": api_page}
-    params.update(filters)
-    try:
-        r = requests.get(API_BASE, params=params, timeout=30,
-                         headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-        data = r.json().get("data", [])
-        return data[offset_in_page:offset_in_page + PER_PAGE]
-    except Exception as exc:
-        log.error("API fetch failed: %s", exc)
-        return []
-
-
 def today_utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
-def item_lines(items: List[dict], seen: Dict[str, dict], only_today: bool) -> tuple[str, list]:
+def api_get(params: dict) -> dict:
+    r = requests.get(API_BASE, params=params, timeout=30,
+                     headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    return r.json()
+
+
+def is_ai(item: dict) -> bool:
+    hay = " ".join([
+        item.get("title") or "", item.get("description") or "",
+        " ".join(str(s) for s in (item.get("skills") or [])),
+    ]).lower()
+    hay = " " + re.sub(r"\s+", " ", hay) + " "
+    return any(w in hay for w in AI_WORDS)
+
+
+def matches_local(item: dict, toggles: set, seen: Dict[str, dict]) -> bool:
+    if "ai" in toggles and not is_ai(item):
+        return False
+    if "vac" in toggles and not item.get("total_positions"):
+        return False
+    if "today" in toggles:
+        rec = seen.get(item.get("slug") or "") or {}
+        if not (rec.get("first_seen") or "").startswith(today_utc()):
+            return False
+    return True
+
+
+def fetch_matches(toggles: set, max_items: int) -> List[dict]:
+    """Fetch latest Free/Stipend items from the API matching the toggles."""
+    types = [t for t in ("Free", "Stipend") if t.lower() in toggles]
+    if not types:
+        types = ["Free", "Stipend"]
+    modes = [m for m in ("Remote", "Hybrid", "Onsite") if m.lower() in toggles]
+    city_ids = [224, 1] if "blr" in toggles else [None]
+
+    seen = load_seen()
+    out: List[dict] = []
+    for itype in types:
+        for mode in (modes or [None]):
+            for city_id in city_ids:
+                page = 1
+                while len(out) < max_items:
+                    params = {"internship_type": itype, "sort_by": "latest", "page": page}
+                    if mode:
+                        params["internship_mode"] = mode
+                    if city_id:
+                        params["city_id"] = city_id
+                    try:
+                        data = api_get(params)
+                    except Exception as exc:
+                        log.error("API fetch failed: %s", exc)
+                        return out
+                    rows = data.get("data", [])
+                    for it in rows:
+                        if matches_local(it, toggles, seen):
+                            out.append(it)
+                            if len(out) >= max_items:
+                                break
+                    if len(out) >= max_items or not rows:
+                        break
+                    if not data.get("meta", {}).get("pagination", {}).get("has_more"):
+                        break
+                    page += 1
+                if len(out) >= max_items:
+                    break
+            if len(out) >= max_items:
+                break
+        if len(out) >= max_items:
+            break
+    # dedupe keeping order
+    uniq: Dict[str, dict] = {}
+    for it in out:
+        uniq.setdefault(it.get("slug") or str(it.get("id")), it)
+    return list(uniq.values())
+
+
+def escape(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def item_lines(items: List[dict]) -> tuple[str, list]:
     lines = []
     buttons = []
-    shown = 0
     for it in items:
         slug = it.get("slug", "")
-        if only_today:
-            rec = seen.get(slug) or {}
-            if (rec.get("type") or "") not in ("Free", "Stipend"):
-                continue
-            if not (rec.get("first_seen") or "").startswith(today_utc()):
-                continue
         title = it.get("title", "Untitled")
         comp = (it.get("company") or {}).get("name") or "Unknown"
         city = (it.get("city") or {}).get("name") or "Not specified"
@@ -122,61 +190,97 @@ def item_lines(items: List[dict], seen: Dict[str, dict], only_today: bool) -> tu
             pay = f" | Stipend: Rs {it['stipend']}"
         elif it.get("fee"):
             pay = f" | Fee: Rs {it['fee']}"
+        vac = it.get("total_positions")
+        vac_txt = f" | Vacancy: {vac} positions" if vac else ""
         dl = it.get("deadline") or "-"
-        lines.append(f"<b>{escape(title)}</b>\n{escape(comp)} | {escape(typ)} | {escape(city)} | {escape(mode)}{pay}\nDeadline: {dl}")
-        buttons.append([{"text": f"Apply: {title[:40]}", "url": f"{SITE_BASE}/internships/{quote(slug)}"}])
-        shown += 1
-        if shown >= PER_PAGE:
-            break
-    return "\n\n".join(lines) if lines else "No listings found.", buttons
+        scrutinised = bool((it.get("company") or {}).get("is_under_scrutiny"))
+        state = " <i>[Under Scrutiny]</i>" if scrutinised else ""
+        lines.append(
+            f"<b>{escape(title)}</b>{state}\n"
+            f"{escape(comp)} | {escape(typ)} | {escape(city)} | {escape(mode)}{pay}{vac_txt}\n"
+            f"Deadline: {escape(dl)}"
+        )
+        buttons.append([{"text": f"Apply: {title[:40]}", "url": f"{SITE_BASE}/internships/{quote(slug, safe="+")}"}])
+    return ("\n\n".join(lines) if lines else "No listings found for this filter."), buttons
 
 
-def escape(text: str) -> str:
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+def keyboard(toggles: set, page: int, apply_btns: list) -> list:
+    def tb(k: str) -> dict:
+        label = TOGGLES[k]
+        return {"text": ("[x] " if k in toggles else "") + label, "callback_data": f"t|{k}|{page}"}
 
-
-def filter_keyboard(active: str, page: int) -> list:
-    keys = list(FILTERS.keys())
-    row1 = [{"text": ("[x] " if k == active else "") + FILTERS[k][0], "callback_data": f"f|{k}|{page}"} for k in keys[:3]]
-    row2 = [{"text": ("[x] " if k == active else "") + FILTERS[k][0], "callback_data": f"f|{k}|{page}"} for k in keys[3:]]
-    row3 = [{"text": "Prev", "callback_data": f"f|{active}|{max(1,page-1)}"},
+    rows = [
+        [tb("free"), tb("stipend"), tb("blr"), tb("remote")],
+        [tb("hybrid"), tb("onsite"), tb("ai"), tb("vac")],
+        [tb("today")],
+        [
+            {"text": "Prev", "callback_data": f"p|{page}"},
             {"text": f"Page {page}", "callback_data": "noop"},
-            {"text": "Next", "callback_data": f"f|{active}|{page+1}"}]
-    return [row1, row2, row3]
+            {"text": "Next", "callback_data": f"n|{page}"},
+        ],
+    ]
+    return rows + apply_btns
 
 
-def render(chat_id: str, active: str, page: int, message_id: Optional[int] = None) -> None:
-    label, filters = FILTERS.get(active, FILTERS[DEFAULT_FILTER])
-    seen = load_seen()
-    items = fetch_latest(filters, page)
-    only_today = active == "today"
-    text, apply_btns = item_lines(items, seen, only_today)
-    header = f"<b>Latest {label} internships</b> (page {page})\n\n"
+# In-memory per-chat toggle state (survives in the long-running loop process).
+CHAT_TOGGLES: Dict[str, set] = {}
+
+
+def get_toggles(chat_id: str) -> set:
+    return CHAT_TOGGLES.setdefault(chat_id, set(DEFAULT_TOGGLES))
+
+
+def toggle(chat_id: str, key: str) -> set:
+    toggles = get_toggles(chat_id)
+    if key in toggles:
+        toggles.discard(key)
+    else:
+        if key == "free" and "stipend" in toggles:
+            toggles.discard("stipend")
+        if key == "stipend" and "free" in toggles:
+            toggles.discard("free")
+        toggles.add(key)
+    return toggles
+
+
+def render(chat_id: str, page: int = 1, message_id: Optional[int] = None) -> None:
+    toggles = get_toggles(chat_id)
+    max_items = page * PER_PAGE
+    items = fetch_matches(toggles, max_items)
+    page_items = items[(page - 1) * PER_PAGE: page * PER_PAGE]
+    labels = ", ".join(TOGGLES[k] for k in TOGGLES if k in toggles) or "All"
+    text, apply_btns = item_lines(page_items)
+    header = f"<b>Latest internships</b> - {escape(labels)} (page {page})\n\n"
     text = header + text
     if len(text) > 4000:
         text = text[:4000] + "..."
-    kb = filter_keyboard(active, page) + apply_btns
-    reply_markup = {"inline_keyboard": kb}
+    reply_markup = {"inline_keyboard": keyboard(toggles, page, apply_btns)}
     if message_id:
-        api_post("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text, "parse_mode": "HTML", "reply_markup": reply_markup})
+        api_post("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text,
+                                    "parse_mode": "HTML", "reply_markup": reply_markup})
     else:
-        api_post("sendMessage", {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "reply_markup": reply_markup})
+        api_post("sendMessage", {"chat_id": chat_id, "text": text,
+                                "parse_mode": "HTML", "reply_markup": reply_markup})
 
 
 def handle_update(upd: dict) -> None:
     if "callback_query" in upd:
         cq = upd["callback_query"]
         chat_id = str(cq["message"]["chat"]["id"])
+        api_post("answerCallbackQuery", {"callback_query_id": cq["id"]})
         if chat_id not in allowed_chats():
-            api_post("answerCallbackQuery", {"callback_query_id": cq["id"]})
             return
         data = cq.get("data", "")
-        api_post("answerCallbackQuery", {"callback_query_id": cq["id"]})
+        mid = cq["message"]["message_id"]
         if data == "noop":
             return
         parts = data.split("|")
-        if parts[0] == "f" and len(parts) >= 3:
-            render(chat_id, parts[1], max(1, int(parts[2])), cq["message"]["message_id"])
+        if parts[0] == "t" and len(parts) >= 2:
+            toggle(chat_id, parts[1])
+            render(chat_id, 1, mid)
+        elif parts[0] in ("p", "n") and len(parts) >= 2:
+            page = max(1, int(parts[1]) + (1 if parts[0] == "n" else -1))
+            render(chat_id, page, mid)
         return
 
     msg = upd.get("message") or {}
@@ -185,11 +289,16 @@ def handle_update(upd: dict) -> None:
         return
     text = (msg.get("text") or "").strip().lower()
     if text.startswith("/start") or text.startswith("/latest"):
-        render(chat_id, DEFAULT_FILTER, 1)
+        render(chat_id, 1)
+    elif text.startswith("/ai"):
+        CHAT_TOGGLES[str(chat_id)] = {"free", "stipend", "ai"}
+        render(chat_id, 1)
     elif text.startswith("/free"):
-        render(chat_id, "free", 1)
+        CHAT_TOGGLES[chat_id] = {"free"}
+        render(chat_id, 1)
     elif text.startswith("/stipend"):
-        render(chat_id, "stipend", 1)
+        CHAT_TOGGLES[chat_id] = {"stipend"}
+        render(chat_id, 1)
 
 
 def poll(once: bool = False) -> None:

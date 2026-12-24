@@ -32,6 +32,7 @@ load_dotenv()
 
 BASE_URL = "https://vtu.internyet.in"
 DEFAULT_LIST_URL = f"{BASE_URL}/internships"
+API_URL = "https://vtuapi.internyet.in/api/v2/internships"
 
 STATE_FILE = Path(os.getenv("STATE_FILE", "seen.json"))
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
@@ -62,6 +63,7 @@ DOMAIN_KEYWORDS = [
     if x.strip()
 ]
 NOTIFY_ON_SCRUTINY = os.getenv("NOTIFY_ON_SCRUTINY", "false").lower() in ("1", "true", "yes")
+VACANCY_REQUIRED = os.getenv("VACANCY_REQUIRED", "false").lower() in ("1", "true", "yes")
 INCLUDE_UNSPECIFIED_LOCATION = os.getenv("INCLUDE_UNSPECIFIED_LOCATION", "true").lower() in (
     "1",
     "true",
@@ -354,6 +356,63 @@ def parse_listing_page(html: str) -> Dict[str, dict]:
     return items
 
 
+def _api_get(params: dict, timeout: int = 30) -> Optional[dict]:
+    try:
+        r = requests.get(API_URL, params=params, timeout=timeout,
+                         headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+        if r.status_code != 200:
+            log.warning("API GET %s -> HTTP %s", params, r.status_code)
+            return None
+        return r.json()
+    except requests.RequestException as exc:
+        log.warning("API GET %s failed: %s", params, exc)
+        return None
+
+
+def fetch_from_api() -> Dict[str, dict]:
+    """Fetch all Free + Stipend listings from the public API (fast, ~55 calls)."""
+    items: Dict[str, dict] = {}
+    for itype in ("Free", "Stipend"):
+        page = 1
+        while True:
+            data = _api_get({"internship_type": itype, "page": page})
+            if not data:
+                break
+            for d in data.get("data", []):
+                slug = d.get("slug") or ""
+                if not slug:
+                    continue
+                city = ((d.get("city") or {}).get("name") or "").strip()
+                company = d.get("company") or {}
+                under_scrutiny = bool(company.get("is_under_scrutiny"))
+                stipend = d.get("stipend")
+                fee = d.get("fee")
+                amount = ""
+                if stipend not in (None, ""):
+                    amount = f"Rs {stipend}"
+                elif fee not in (None, ""):
+                    amount = f"Rs {fee}"
+                items[slug] = {
+                    "id": slug,
+                    "title": (d.get("title") or "")[:140],
+                    "company": (company.get("name") or "")[:100],
+                    "type": d.get("type") or itype,
+                    "status": "scrutiny" if under_scrutiny else "open",
+                    "location": city,
+                    "mode": d.get("work_mode") or "",
+                    "duration": str(d.get("duration") or ""),
+                    "stipend_or_fee": amount,
+                    "deadline": d.get("deadline") or "",
+                    "total_positions": d.get("total_positions"),
+                    "url": f"{BASE_URL}/internships/{slug}",
+                    "raw_snippet": (d.get("description") or "")[:500],
+                }
+            if not data.get("meta", {}).get("pagination", {}).get("has_more"):
+                break
+            page += 1
+    return items
+
+
 def fetch_with_requests(session: requests.Session) -> Dict[str, dict]:
     all_items: Dict[str, dict] = {}
     for page in range(1, MAX_PAGES + 1):
@@ -451,16 +510,22 @@ def fetch_with_playwright() -> Dict[str, dict]:
 
 
 def fetch_all_listings(session: requests.Session) -> Dict[str, dict]:
-    if USE_PLAYWRIGHT == "true":
-        return fetch_with_playwright()
-    if USE_PLAYWRIGHT == "false":
-        return fetch_with_requests(session)
-
-    items = fetch_with_requests(session)
+    items = fetch_from_api()
     if items:
         return items
-    log.info("Falling back to Playwright Chromium...")
+    log.info("API fetch returned nothing; falling back to Playwright...")
     return fetch_with_playwright()
+
+
+def is_allowed_place(item: dict) -> bool:
+    """Bengaluru/Bangalore (Urban or Rural) onsite/hybrid, or Remote anywhere."""
+    mode = (item.get("mode") or "").lower()
+    loc = (item.get("location") or "").lower()
+    if "remote" in mode:
+        return True
+    if ("bengaluru" in loc or "bangalore" in loc) and any(w in mode for w in ("onsite", "on-site", "hybrid")):
+        return True
+    return False
 
 
 def matches_filters(item: dict) -> bool:
@@ -468,25 +533,24 @@ def matches_filters(item: dict) -> bool:
     if ALLOWED_TYPES and item_type not in ALLOWED_TYPES:
         return False
 
-    haystack = " ".join(
-        [
-            item.get("title", ""),
-            item.get("company", ""),
-            item.get("location", ""),
-            item.get("mode", ""),
-            item.get("raw_snippet", ""),
-        ]
-    ).lower()
-
-    if LOCATION_KEYWORDS:
-        loc_text = f"{item.get('location', '')} {item.get('mode', '')}".lower()
-        unspecified = "not specified" in loc_text or not loc_text.strip()
-        if not any(kw in loc_text or kw in haystack for kw in LOCATION_KEYWORDS):
-            if not (INCLUDE_UNSPECIFIED_LOCATION and unspecified):
-                return False
-
-    if DOMAIN_KEYWORDS and not any(kw in haystack for kw in DOMAIN_KEYWORDS):
+    if not is_allowed_place(item):
         return False
+
+    if VACANCY_REQUIRED and not item.get("total_positions"):
+        return False
+
+    if DOMAIN_KEYWORDS:
+        haystack = " ".join(
+            [
+                item.get("title", ""),
+                item.get("company", ""),
+                item.get("location", ""),
+                item.get("mode", ""),
+                item.get("raw_snippet", ""),
+            ]
+        ).lower()
+        if not any(kw in haystack for kw in DOMAIN_KEYWORDS):
+            return False
 
     return True
 
@@ -541,9 +605,6 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
     alerts: List[tuple[str, str]] = []
     for item_id, item in current.items():
         prev = state.get(item_id)
-        if not matches_filters(item):
-            state[item_id] = item
-            continue
 
         if first_run:
             item.setdefault("first_seen", now_iso())
@@ -552,35 +613,46 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
 
         if prev is None:
             item["first_seen"] = now_iso()
-            if item["status"] == "open":
-                alerts.append(format_alert(item, "NEW INTERNSHIP OPEN"))
-            elif item["status"] == "scrutiny":
-                alerts.append(format_alert(item, "NEW UNDER SCRUTINY"))
-            elif item["status"] == "closed":
-                alerts.append(format_alert(item, "NEW (CLOSED / NOT AVAILABLE)"))
-        else:
-            if prev.get("first_seen"):
-                item["first_seen"] = prev["first_seen"]
-            prev_status = prev.get("status", "unknown")
-            curr_status = item["status"]
+            if matches_filters(item):
+                alerts.append(format_alert(item, f"NEW INTERNSHIP ({item['status'].upper()})"))
+            state[item_id] = item
+            continue
+
+        # Carry first_seen forward
+        if prev.get("first_seen"):
+            item["first_seen"] = prev["first_seen"]
+
+        was_match = matches_filters(prev)
+        now_match = matches_filters(item)
+        prev_status = prev.get("status", "unknown")
+        curr_status = item["status"]
+
+        if now_match:
             if prev_status != curr_status:
                 if prev_status in ("scrutiny", "closed", "unknown") and curr_status == "open":
                     alerts.append(format_alert(item, "NOW OPEN (WAS UNDER SCRUTINY / CLOSED)"))
-                elif prev_status == "open" and curr_status == "scrutiny":
-                    alerts.append(format_alert(item, "NOW UNDER SCRUTINY"))
-                elif prev_status == "open" and curr_status == "closed":
-                    alerts.append(format_alert(item, "CLOSED / NOT AVAILABLE"))
                 elif curr_status == "scrutiny":
                     alerts.append(format_alert(item, "NOW UNDER SCRUTINY"))
                 elif curr_status == "closed":
                     alerts.append(format_alert(item, "CLOSED / NOT AVAILABLE"))
                 else:
                     alerts.append(format_alert(item, f"STATUS: {prev_status} -> {curr_status}"))
-            if changed_fields(prev, item):
-                what = ", ".join(changed_fields(prev, item))
-                alerts.append(format_alert(item, f"UPDATED ({what})"))
+            if was_match:
+                changed = changed_fields(prev, item)
+                if changed:
+                    alerts.append(format_alert(item, f"UPDATED ({', '.join(changed)})"))
 
         state[item_id] = item
+
+    # Items that vanished from the API list -> treat as closed
+    for item_id, prev in list(state.items()):
+        if item_id in current:
+            continue
+        if prev.get("status") in ("open", "scrutiny") and matches_filters(prev):
+            closed = dict(prev)
+            closed["status"] = "closed"
+            alerts.append(format_alert(closed, "REMOVED / CLOSED"))
+            state[item_id] = closed
 
     save_state(state)
 
@@ -592,7 +664,7 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
             f"Tracking {len(current)} listings ({open_matches} matching open, "
             f"{scrutiny_matches} under scrutiny).\n"
             f"Filters: types={', '.join(sorted(ALLOWED_TYPES)) or 'all'} | "
-            f"locations={', '.join(LOCATION_KEYWORDS) or 'all'}"
+            f"places=Bengaluru onsite/hybrid + Remote | vacancy_required={VACANCY_REQUIRED}"
         )
         log.info(strip_html(msg))
         if notify_initial:
@@ -600,12 +672,21 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
         return
 
     if alerts:
-        log.info("Sending %d alert(s)...", len(alerts))
-        for subject, body in alerts:
-            send_notifications(subject, body)
-            time.sleep(0.5)
+        if len(alerts) > 20:
+            log.warning("Too many alerts (%d); sending summary instead.", len(alerts))
+            lines = [f"<b>{len(alerts)} internships changed</b>"]
+            for subject, body in alerts[:15]:
+                lines.append("• " + subject.removeprefix("[VTU Internyet] ").replace("<", "&lt;").replace(">", "&gt;"))
+            if len(alerts) > 15:
+                lines.append(f"... and {len(alerts) - 15} more")
+            send_notifications("[VTU Internyet] Batch update", "\n".join(lines))
+        else:
+            log.info("Sending %d alert(s)...", len(alerts))
+            for subject, body in alerts:
+                send_notifications(subject, body)
+                time.sleep(0.5)
     else:
-        log.info("No new matching internships or scrutiny->open changes.")
+        log.info("No new matching internships or updates.")
 
 
 def main(argv: Optional[List[str]] = None) -> int:
