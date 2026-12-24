@@ -34,10 +34,10 @@ jobs:
       ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
       USE_PLAYWRIGHT: "true"
       ALLOWED_TYPES: free,stipend
-      LOCATION_KEYWORDS: bengaluru,bangalore,remote,hybrid
-      INCLUDE_UNSPECIFIED_LOCATION: "true"
+      LOCATION_KEYWORDS: ""
+      INCLUDE_UNSPECIFIED_LOCATION: "false"
       DOMAIN_KEYWORDS: ""
-      NOTIFY_ON_SCRUTINY: "false"
+      NOTIFY_ON_SCRUTINY: "true"
       MAX_PAGES: "10"
       STATE_FILE: seen.json
     steps:

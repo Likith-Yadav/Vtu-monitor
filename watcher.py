@@ -554,22 +554,31 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
             item["first_seen"] = now_iso()
             if item["status"] == "open":
                 alerts.append(format_alert(item, "NEW INTERNSHIP OPEN"))
-            elif item["status"] == "scrutiny" and NOTIFY_ON_SCRUTINY:
+            elif item["status"] == "scrutiny":
                 alerts.append(format_alert(item, "NEW UNDER SCRUTINY"))
+            elif item["status"] == "closed":
+                alerts.append(format_alert(item, "NEW (CLOSED / NOT AVAILABLE)"))
         else:
             if prev.get("first_seen"):
                 item["first_seen"] = prev["first_seen"]
             prev_status = prev.get("status", "unknown")
             curr_status = item["status"]
-            if prev_status in ("scrutiny", "closed", "unknown") and curr_status == "open":
-                alerts.append(format_alert(item, "NOW OPEN (WAS UNDER SCRUTINY / CLOSED)"))
-            elif prev_status == curr_status and changed_fields(prev, item):
+            if prev_status != curr_status:
+                if prev_status in ("scrutiny", "closed", "unknown") and curr_status == "open":
+                    alerts.append(format_alert(item, "NOW OPEN (WAS UNDER SCRUTINY / CLOSED)"))
+                elif prev_status == "open" and curr_status == "scrutiny":
+                    alerts.append(format_alert(item, "NOW UNDER SCRUTINY"))
+                elif prev_status == "open" and curr_status == "closed":
+                    alerts.append(format_alert(item, "CLOSED / NOT AVAILABLE"))
+                elif curr_status == "scrutiny":
+                    alerts.append(format_alert(item, "NOW UNDER SCRUTINY"))
+                elif curr_status == "closed":
+                    alerts.append(format_alert(item, "CLOSED / NOT AVAILABLE"))
+                else:
+                    alerts.append(format_alert(item, f"STATUS: {prev_status} -> {curr_status}"))
+            if changed_fields(prev, item):
                 what = ", ".join(changed_fields(prev, item))
                 alerts.append(format_alert(item, f"UPDATED ({what})"))
-            elif prev_status != curr_status and curr_status == "scrutiny":
-                alerts.append(format_alert(item, "MOVED TO UNDER SCRUTINY"))
-            elif prev_status != curr_status and curr_status == "open":
-                alerts.append(format_alert(item, "NOW OPEN"))
 
         state[item_id] = item
 
