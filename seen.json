@@ -20777,5 +20777,37 @@
     "url": "https://vtu.internyet.in/internships/4604-software-development-internship",
     "raw_snippet": "A hands-on internship program focused on software development, web technologies, and IT service delivery with real-time industry exposure..",
     "first_seen": "2026-12-26T15:41:49Z"
+  },
+  "782-website-developer-intern": {
+    "id": "782-website-developer-intern",
+    "title": "Website Developer Intern",
+    "company": "Roberon Technologies",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3",
+    "stipend_or_fee": "",
+    "deadline": "2026-04-11",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/782-website-developer-intern",
+    "raw_snippet": "We are looking for a passionate Website Developer Intern to assist in building, optimizing, and maintaining modern, responsive websites. Ideal for students or recent graduates eager to gain real-world experience.",
+    "first_seen": "2026-12-26T17:23:03Z"
+  },
+  "782-linkedin-growth-intern": {
+    "id": "782-linkedin-growth-intern",
+    "title": "LinkedIn Growth Intern",
+    "company": "Roberon Technologies",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3",
+    "stipend_or_fee": "",
+    "deadline": "2026-04-11",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/782-linkedin-growth-intern",
+    "raw_snippet": "Manage and grow our company’s LinkedIn presence through content creation, scheduling, audience engagement, competitor research, and analytics to build brand visibility and generate opportunities",
+    "first_seen": "2026-12-26T17:23:03Z"
   }
 }
