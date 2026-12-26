@@ -20729,5 +20729,37 @@
     "url": "https://vtu.internyet.in/internships/12520-site-supervisor-intern",
     "raw_snippet": "Assist in supervising day-to-day site operations, coordinating with workers and vendors, monitoring material requirements and deliveries, and ensuring work is completed as per project timelines and quality standards. The intern will also su...",
     "first_seen": "2026-12-26T04:51:12Z"
+  },
+  "13402-software-developer-intern": {
+    "id": "13402-software-developer-intern",
+    "title": "Software Developer Intern",
+    "company": "Four Square Proptech PVT LTD O/P MileVu",
+    "type": "Free",
+    "status": "open",
+    "location": "Ahmedabad",
+    "mode": "Hybrid",
+    "duration": "4 month",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/13402-software-developer-intern",
+    "raw_snippet": "Contribute to the development of AI-powered web applications, working across frontend, backend, and DevOps roles. Gain hands-on experience in AI-assisted development, system integration, deployment, and building scalable web solutions.",
+    "first_seen": "2026-12-26T09:06:15Z"
+  },
+  "36-software-developer": {
+    "id": "36-software-developer",
+    "title": "SOFTWARE DEVELOPER",
+    "company": "MEDINI TECHNOLOGIES",
+    "type": "Stipend",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Onsite",
+    "duration": "4 month",
+    "stipend_or_fee": "Rs 5000-15000",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/36-software-developer",
+    "raw_snippet": "The Software Developer designs, builds, tests, and maintains reliable software applications, working closely with cross-functional teams to deliver high-quality solutions that meet business and user needs.",
+    "first_seen": "2026-12-26T09:06:15Z"
   }
 }
