@@ -20020,7 +20020,7 @@
     "mode": "Hybrid",
     "duration": "4 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2026-12-30",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6320-front-end-web-development-responsive-website-design-using-html-and-css",
     "raw_snippet": "Gain hands-on experience in website development, responsive web design, modern user interfaces and professional website creation using HTML5 and CSS3 through practical projects.",
@@ -20809,5 +20809,21 @@
     "url": "https://vtu.internyet.in/internships/782-linkedin-growth-intern",
     "raw_snippet": "Manage and grow our company’s LinkedIn presence through content creation, scheduling, audience engagement, competitor research, and analytics to build brand visibility and generate opportunities",
     "first_seen": "2026-12-26T17:23:03Z"
+  },
+  "755-integrated-structural-design-and-construction-management-using-civil-engineering-software": {
+    "id": "755-integrated-structural-design-and-construction-management-using-civil-engineering-software",
+    "title": "Integrated Structural Design and Construction Management Using Civil Engineering Software",
+    "company": "SGBIT Consultancy Services Belagavi",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Belagavi",
+    "mode": "Hybrid",
+    "duration": "4 month",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-30",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/755-integrated-structural-design-and-construction-management-using-civil-engineering-software",
+    "raw_snippet": "Design aspect (structural analysis and modeling) Practical exposure (site visits and construction supervision) Software skills (AutoCAD, STAAD Pro, ETABS, Revit)",
+    "first_seen": "2026-12-26T17:50:17Z"
   }
 }
