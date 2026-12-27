@@ -3395,7 +3395,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/967-ai-intern",
     "raw_snippet": "Work on machine learning, physiological signal data, model development, and validation for an AI-powered health technology platform.",
-    "listing_id": 18146
+    "listing_id": 18146,
+    "missing": true
   },
   "10322-geoai-full-stack-developer-intern": {
     "id": "10322-geoai-full-stack-developer-intern",
@@ -4410,7 +4411,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1062-backend-intern",
     "raw_snippet": "A Backend Intern supports the development and maintenance of server-side applications, works with databases and APIs, and helps ensure system performance, security, and scalability while collaborating with frontend and backend teams.",
-    "listing_id": 12511
+    "listing_id": 12511,
+    "missing": true
   },
   "1062-machine-learning-intern": {
     "id": "1062-machine-learning-intern",
@@ -4426,7 +4428,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1062-machine-learning-intern",
     "raw_snippet": "An ML Intern assists in developing, training, and evaluating machine learning models. They work with data preprocessing, model implementation, and performance analysis while collaborating with engineers and researchers to solve real-world p...",
-    "listing_id": 12509
+    "listing_id": 12509,
+    "missing": true
   },
   "886-web-technologies-using-react-offline": {
     "id": "886-web-technologies-using-react-offline",
@@ -9651,7 +9654,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1089-junior-engineer",
     "raw_snippet": "Our internship program provides students with hands-on experience through live projects and on-site practical training. It is designed to bridge the gap between classroom learning and industry practice, helping trainees gain real-time skill...",
-    "listing_id": 2744
+    "listing_id": 2744,
+    "missing": true
   },
   "1018-integrated-building-design-and-interiors": {
     "id": "1018-integrated-building-design-and-interiors",
@@ -9919,7 +9923,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/960-site-engineering-and-project-management",
     "raw_snippet": "\"Site Engineering and Project Management Intern\" is a position designed for students or young professionals interested in gaining practical experience in engineering, construction site activities, and project coordination. Interns will assi...",
-    "listing_id": 2271
+    "listing_id": 2271,
+    "missing": true
   },
   "216-data-analyst-inter": {
     "id": "216-data-analyst-inter",
