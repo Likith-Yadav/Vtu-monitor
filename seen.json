@@ -9120,7 +9120,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1237-testing-center-of-excellence-programming-skills",
     "raw_snippet": "The Testing Center of Excellence – Programming Skills focuses on building strong coding abilities essential for modern software testing. It trains students in languages like Python, Java, and C, helping them write test scripts, automate tes...",
-    "listing_id": 3169
+    "listing_id": 3169,
+    "missing": true
   },
   "1223-edge-computing-sap-abap-sap-analytic-cloud-advanced-competitive-coding-power-bi": {
     "id": "1223-edge-computing-sap-abap-sap-analytic-cloud-advanced-competitive-coding-power-bi",
