@@ -20841,5 +20841,21 @@
     "url": "https://vtu.internyet.in/internships/25-software-developer-intern",
     "raw_snippet": "Internship for Software Development",
     "first_seen": "2026-12-27T01:24:22Z"
+  },
+  "9685-field-technical-sales": {
+    "id": "9685-field-technical-sales",
+    "title": "Field Technical Sales",
+    "company": "CADVIN TECHNOLOGIES INDIA PVT LTD",
+    "type": "Stipend",
+    "status": "scrutiny",
+    "location": "Bengaluru Urban",
+    "mode": "Onsite",
+    "duration": "6 month",
+    "stipend_or_fee": "Rs 8000",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/9685-field-technical-sales",
+    "raw_snippet": "Cadvin Technologies is looking for enthusiastic Field Technical Sales Interns to promote advanced CAD/CAM software solutions such as SolidCAM and ZW3D. The role involves visiting manufacturing industries, meeting prospective customers, iden...",
+    "first_seen": "2026-12-27T06:00:04Z"
   }
 }
