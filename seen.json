@@ -6620,7 +6620,7 @@
     "title": "AI Agents - Python Automation for lead gen",
     "company": "Anthropic Softwares Pvt Ltd",
     "type": "Free",
-    "status": "scrutiny",
+    "status": "closed",
     "location": "Belagavi",
     "mode": "Onsite",
     "duration": "6",
@@ -22077,5 +22077,39 @@
     "raw_snippet": "Full Stack Development (MERN Stack) We are looking for passionate and enthusiastic Full Stack Development Interns (MERN Stack) who are eager to build practical skills through real-time projects and professional guidance. As an intern, you w...",
     "listing_id": 5751,
     "first_seen": "2026-12-27T12:54:15Z"
+  },
+  "3349-smart-innovation-in-ai-drones-robotics-professional-program": {
+    "id": "3349-smart-innovation-in-ai-drones-robotics-professional-program",
+    "title": "Smart Innovation in AI, Drones & Robotics – Professional Program",
+    "company": "Moodlakatte Institute of Technology",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Udupi",
+    "mode": "Onsite",
+    "duration": "3 month",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/3349-smart-innovation-in-ai-drones-robotics-professional-program",
+    "raw_snippet": "A cutting-edge professional program designed to equip students and professionals with advanced skills in Artificial Intelligence, Drone Technology, and Robotics. The program focuses on hands-on training, real-world applications, automation...",
+    "listing_id": 15769,
+    "first_seen": "2026-12-27T14:03:28Z"
+  },
+  "3349-cyber-security-and-digital-forensics-professional-program-1": {
+    "id": "3349-cyber-security-and-digital-forensics-professional-program-1",
+    "title": "Cyber Security and Digital Forensics Professional Program",
+    "company": "Moodlakatte Institute of Technology",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Udupi",
+    "mode": "Onsite",
+    "duration": "4",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/3349-cyber-security-and-digital-forensics-professional-program-1",
+    "raw_snippet": "The Cyber Security and Digital Forensics Professional Program provides hands-on training in cyber defense, threat detection, and digital evidence analysis. Students gain practical skills using industry tools to investigate attacks, secure s...",
+    "listing_id": 17763,
+    "first_seen": "2026-12-27T14:03:28Z"
   }
 }
