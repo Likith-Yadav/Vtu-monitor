@@ -189,7 +189,8 @@ def normalize(row: dict) -> dict:
     slug = row["slug"]
     company = row.get("company") or {}
     status = "scrutiny" if company.get("is_under_scrutiny") else "open"
-    if company.get("is_application_enabled") is False:
+    if (company.get("is_application_enabled") is False or row.get("is_application_enabled") is False
+            or row.get("is_closed_or_removed") is True):
         status = "closed"
     amount = row.get("stipend")
     if amount in (None, ""):
@@ -263,7 +264,7 @@ def changed_fields(prev: dict, item: dict) -> List[str]:
 
 
 def alert_reason(prev: Optional[dict], item: dict, cutoff: str) -> str:
-    if not matches_filters(item):
+    if item["status"] == "closed" or past_deadline(item) or not matches_filters(item):
         return ""
     if prev is None or not matches_filters(prev):
         return "New"
@@ -276,16 +277,14 @@ def alert_reason(prev: Optional[dict], item: dict, cutoff: str) -> str:
         return f"Updated ({', '.join(changes)})"
     # Only legacy records have no API id. Migrating after delivery prevents replay.
     if ("listing_id" not in prev and CATCH_UP_DAYS > 0 and (prev.get("retry_alert") or prev.get("first_seen", "") >= cutoff)
-            and not prev.get("total_positions") and item["status"] != "closed" and not past_deadline(item)):
+            and not prev.get("total_positions")):
         return "Catch-up"
     return ""
 
 
 def format_alert(item: dict, reason: str) -> str:
     labels = {3: "⭐ Bengaluru AI", 2: "Bengaluru", 1: "AI", 0: ""}
-    status = {"scrutiny": "Under scrutiny", "closed": "Closed", "open": "Listed"}[item["status"]]
-    if past_deadline(item):
-        status += " · Deadline passed"
+    status = {"scrutiny": "Under scrutiny", "open": "Listed"}[item["status"]]
     heading = " · ".join(filter(None, [labels[priority(item)], reason, status]))
     details = [item["type"], item["stipend_or_fee"], item["location"], item["mode"]]
     if item["total_positions"] is not None:
@@ -344,11 +343,9 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> bool:
     for key, prev in list(state.items()):
         if key in current or prev.get("status") == "closed":
             continue
-        # Old snapshots include stale entries that never passed the vacancy filter.
-        if "listing_id" not in prev or not matches_filters(prev):
+        # Record confirmed removals silently so a later reopening still triggers an alert.
+        if prev.get("missing") or "listing_id" not in prev or not matches_filters(prev):
             state[key] = dict(prev, status="closed")
-        elif prev.get("missing"):
-            alerts.append((dict(prev, status="closed"), "Removed from feed"))
         else:
             state[key] = dict(prev, missing=True)
 

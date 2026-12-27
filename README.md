@@ -2,7 +2,7 @@
 
 The watcher reads all pages of VTU's public Free and Stipend feeds. It excludes fee-based Paid programs. An unknown vacancy count is normal and does not block an alert.
 
-Telegram gets new listings, reposts, status changes, changed fields (including deadline, stipend, vacancy count and description snippet), and removals confirmed by two complete scans. Each listing links to VTU. A listed role may have eligibility restrictions. Check its page before applying.
+Telegram gets new listings, reposts, reopenings and updates, including roles under scrutiny. The watcher silently records closures, removals and expired listings. A role due today remains eligible through the end of the day in India. Each listing links to VTU. A listed role may have eligibility restrictions. Check its page before applying.
 
 **Bengaluru AI** results appear first, followed by other Bengaluru jobs, AI elsewhere and the remaining roles. This includes both Bangalore and Bengaluru, Urban and Rural, in any work mode. AI matching uses words in the title, description snippet and category or skill fields when supplied. VTU does not consistently provide category or full descriptions in its list API.
 
@@ -13,7 +13,7 @@ Telegram gets new listings, reposts, status changes, changed fields (including d
 - `/free` and `/stipend` select one type.
 - `/latest` opens the current filters. Buttons affect browsing only.
 
-The bot uses the last saved snapshot when available. It omits closed and past-deadline results from browsing. Automated updates still flag changes such as a passed deadline.
+The bot uses the last saved snapshot when available. It omits missing, closed and past-deadline results from browsing.
 
 ## GitHub Actions
 

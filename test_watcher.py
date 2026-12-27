@@ -84,16 +84,39 @@ class WatcherTests(unittest.TestCase):
         for item in rows:
             self.assertEqual("".join(messages).count(item["url"] + '"'), 1)
 
-    def test_removed_only_after_two_scans(self):
+    def test_silent_removal_then_reopening(self):
         other = listing(2)
         self.scan(self.base, other)
         self.send.reset_mock()
         self.scan(other)
         self.send.assert_not_called()
         self.scan(other)
-        self.assertIn("Removed", self.send.call_args.args[1])
+        self.send.assert_not_called()
+        self.assertEqual(w.load_state()[self.base["id"]]["status"], "closed")
         self.scan(self.base, other)
+        self.send.assert_called_once()
         self.assertIn("Updated (status)", self.send.call_args.args[1])
+
+    def test_skip_closed_and_expired_even_in_mixed_batch(self):
+        self.scan(listing(company={"is_application_enabled": False}),
+                  listing(2, is_closed_or_removed=True),
+                  listing(3, is_application_enabled=False),
+                  listing(4, deadline="2000-04-30"),
+                  listing(5, title="Trainee Engineer", type="Stipend"))
+        self.send.assert_called_once()
+        body = self.send.call_args.args[1]
+        self.assertEqual(body.count("<a href="), 1)
+        self.assertIn("Trainee Engineer", body)
+        self.assertEqual(len(w.load_state()), 5)
+
+    def test_expired_update_silent_until_deadline_extended(self):
+        self.scan(listing(deadline="2000-06-30"))
+        self.scan(listing(deadline="2000-06-30", stipend=5000))
+        self.send.assert_not_called()
+        today = w.datetime.now(w.IST).date().isoformat()
+        self.scan(listing(deadline=today, stipend=5000))
+        self.send.assert_called_once()
+        self.assertIn("Updated (deadline)", self.send.call_args.args[1])
 
     def test_bot_combines_both_types(self):
         self.scan(self.base, listing(2, type="Stipend"), listing(3, title="HTML"))
