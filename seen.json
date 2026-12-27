@@ -7503,7 +7503,7 @@
     "title": "We offer projects based on specializations like Microbiology, Molecular Biology, Biochemistry, Phytochemistry, Pharmacology, Protein chemist",
     "company": "BioEdge Solutions",
     "type": "Free",
-    "status": "scrutiny",
+    "status": "closed",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "3",
@@ -9538,7 +9538,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1131-design-of-de-humidification-system",
     "raw_snippet": "Thermal Design",
-    "listing_id": 2875
+    "listing_id": 2875,
+    "missing": true
   },
   "1123-web-application-developer-intern-python-flask": {
     "id": "1123-web-application-developer-intern-python-flask",
