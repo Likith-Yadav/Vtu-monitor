@@ -20953,5 +20953,21 @@
     "url": "https://vtu.internyet.in/internships/5087-advanced-ai-cloud-application-developer-intern",
     "raw_snippet": "Join our engineering team to architect and deploy intelligent, cloud-native applications. This role focuses on integrating advanced machine learning models (GenAI, LLMs) into scalable cloud infrastructures like AWS or Azure.",
     "first_seen": "2026-12-27T09:29:19Z"
+  },
+  "649-embedded-system-for-radar-applications": {
+    "id": "649-embedded-system-for-radar-applications",
+    "title": "Embedded system for Radar Applications",
+    "company": "Sri Shasha Prayathi Technologies",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Mangalore",
+    "mode": "Onsite",
+    "duration": "6 month",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/649-embedded-system-for-radar-applications",
+    "raw_snippet": "Signal Processing and Embedded System for Radar Applications internship focuses on developing radar algorithms and implementing them on embedded platforms for real-time detection, tracking, and data analysis.",
+    "first_seen": "2026-12-27T10:29:11Z"
   }
 }
