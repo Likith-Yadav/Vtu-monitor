@@ -5761,7 +5761,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/218-full-stavk-devloper-onsite",
     "raw_snippet": "We are offering a Full Stack Developer Internship Onsite for final year CSE students withexposure to React, Vue.js, Next.js, Node.js, PHP, Python (Django/Flask), SQL, MongoDB, REST & GraphQL APIs, and cloud deployment. Our passionate and dy...",
-    "listing_id": 8054
+    "listing_id": 8054,
+    "missing": true
   },
   "5610-cyber-security-intern": {
     "id": "5610-cyber-security-intern",
@@ -10163,7 +10164,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/218-data-science-and-ai",
     "raw_snippet": "Data Science is the interdisciplinary field of extracting knowledge and insights from data. It combines expertise from statistics, computer science, and domain-specific knowledge to solve complex problems.",
-    "listing_id": 1712
+    "listing_id": 1712,
+    "missing": true
   },
   "702-manual-testing-for-edtech-software": {
     "id": "702-manual-testing-for-edtech-software",
@@ -10543,7 +10545,8 @@
     "total_positions": 10,
     "url": "https://vtu.internyet.in/internships/218-backend-developer",
     "raw_snippet": "We are offering a Backend Developer Internship for final year CSE students with exposure to PHP, Node.js, Vue.js, SQL, MongoDB, and REST APIs. This program is designed to provide intensive hands-on training in modern backend technologies, s...",
-    "listing_id": 1054
+    "listing_id": 1054,
+    "missing": true
   },
   "450-java-development": {
     "id": "450-java-development",
