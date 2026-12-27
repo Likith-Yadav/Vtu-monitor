@@ -5165,7 +5165,7 @@
     "title": "AI, Data Analytics, Power BI, Design & SaaS Development Internship",
     "company": "AMBINIX VENTURES PRIVATE LIMITED",
     "type": "Free",
-    "status": "scrutiny",
+    "status": "closed",
     "location": "Bengaluru Urban",
     "mode": "Remote",
     "duration": "3",
@@ -12829,7 +12829,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1431-full-stack-developer",
     "raw_snippet": "We are looking for a Full Stack Developer to work on web and mobile applications for robot control and automation systems.",
-    "listing_id": 8315
+    "listing_id": 8315,
+    "missing": true
   },
   "4715-machine-learning-intern": {
     "id": "4715-machine-learning-intern",
@@ -13692,7 +13693,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1431-bda-business-developement-associates",
     "raw_snippet": "We are looking for a dynamic Business Development Associate (BDA) Intern to join Robomanthan Pvt. Ltd. The ideal candidate should have excellent communication skills, strong content writing ability, and a basic understanding of engineering...",
-    "listing_id": 5204
+    "listing_id": 5204,
+    "missing": true
   },
   "109-business-development-associate-technical-sales-intern": {
     "id": "109-business-development-associate-technical-sales-intern",
@@ -13756,7 +13758,8 @@
     "total_positions": 10,
     "url": "https://vtu.internyet.in/internships/1431-ros-developer",
     "raw_snippet": "We are looking for a passionate ROS Developer Intern to join our robotics team. The intern will work on Robot Operating System (ROS) for real-world robotics applications, including:",
-    "listing_id": 4904
+    "listing_id": 4904,
+    "missing": true
   },
   "2791-business-development-associate-intern": {
     "id": "2791-business-development-associate-intern",
@@ -13917,7 +13920,8 @@
     "total_positions": 50,
     "url": "https://vtu.internyet.in/internships/1431-robotics",
     "raw_snippet": "You have strong skills in microcontrollers, microprocessors, computer vision, sensor integration, Python programming, and embedded system development",
-    "listing_id": 4549
+    "listing_id": 4549,
+    "missing": true
   },
   "1450-mern-stack-developer-intern": {
     "id": "1450-mern-stack-developer-intern",
@@ -14013,7 +14017,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1449-junior-developer-intern",
     "raw_snippet": "Junior Dev - working on latest Technologies Leveraging AI tools, tech stack : Next.js & Node.js",
-    "listing_id": 3768
+    "listing_id": 3768,
+    "missing": true
   },
   "1032-ai-ml-intern": {
     "id": "1032-ai-ml-intern",
