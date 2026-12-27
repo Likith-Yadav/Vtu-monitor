@@ -4248,7 +4248,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/2926-hr-internship",
     "raw_snippet": "Assist the HR team in recruitment, screening, and interview coordination. Support onboarding, documentation, and employee record management. Help maintain attendance, leave, and HR databases. Assist in HR policies, payroll coordination, and...",
-    "listing_id": 12786
+    "listing_id": 12786,
+    "missing": true
   },
   "2926-digital-marketing-internship": {
     "id": "2926-digital-marketing-internship",
@@ -4264,7 +4265,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/2926-digital-marketing-internship",
     "raw_snippet": "A Digital Marketing Intern will assist in creating, managing, and optimizing online marketing campaigns across platforms such as Google, Meta, and social media channels. The intern will support tasks like SEO, content creation, social media...",
-    "listing_id": 12785
+    "listing_id": 12785,
+    "missing": true
   },
   "9402-jr-developer": {
     "id": "9402-jr-developer",
@@ -13817,7 +13819,8 @@
     "total_positions": 150,
     "url": "https://vtu.internyet.in/internships/2926-digital-marketing-intern",
     "raw_snippet": "A Digital Marketing Intern will assist in creating, managing, and optimizing online marketing campaigns across platforms such as Google, Meta, and social media channels. The intern will support tasks like SEO, content creation, social media...",
-    "listing_id": 4753
+    "listing_id": 4753,
+    "missing": true
   },
   "2814-software-development-interns": {
     "id": "2814-software-development-interns",
