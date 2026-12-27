@@ -3353,7 +3353,7 @@
     "title": "post quantum cryptography",
     "company": "Ganaka Praudyogikee Tech Solutions Private Limited",
     "type": "Free",
-    "status": "scrutiny",
+    "status": "closed",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "4",
@@ -3417,7 +3417,7 @@
     "title": "robotics and IoT",
     "company": "Ganaka Praudyogikee Tech Solutions Private Limited",
     "type": "Free",
-    "status": "scrutiny",
+    "status": "closed",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "4 month",
@@ -6580,7 +6580,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/113-data-analyst-free",
     "raw_snippet": "Learn the basics of Data Analysis through this beginner-friendly internship. Gain hands-on experience with Python programming, file handling, data libraries like Pandas, NumPy and Matplotlib, and explore data visualization using Power BI. U...",
-    "listing_id": 6196
+    "listing_id": 6196,
+    "missing": true
   },
   "3998-site-engineer": {
     "id": "3998-site-engineer",
