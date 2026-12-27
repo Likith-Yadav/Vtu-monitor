@@ -20857,5 +20857,37 @@
     "url": "https://vtu.internyet.in/internships/9685-field-technical-sales",
     "raw_snippet": "Cadvin Technologies is looking for enthusiastic Field Technical Sales Interns to promote advanced CAD/CAM software solutions such as SolidCAM and ZW3D. The role involves visiting manufacturing industries, meeting prospective customers, iden...",
     "first_seen": "2026-12-27T06:00:04Z"
+  },
+  "7428-python-full-stack-intern": {
+    "id": "7428-python-full-stack-intern",
+    "title": "Python Full Stack Intern",
+    "company": "SOFTFLIX",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Mysuru",
+    "mode": "Hybrid",
+    "duration": "3 month",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/7428-python-full-stack-intern",
+    "raw_snippet": "A hands-on internship focused on Python Full Stack Development, providing practical experience in building dynamic web applications using Python, FastAPI/Flask, frontend technologies, database management, REST APIs, and backend development....",
+    "first_seen": "2026-12-27T07:17:30Z"
+  },
+  "7428-aiml-intern-1": {
+    "id": "7428-aiml-intern-1",
+    "title": "AIML Intern",
+    "company": "SOFTFLIX",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Mysuru",
+    "mode": "Hybrid",
+    "duration": "3 month",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/7428-aiml-intern-1",
+    "raw_snippet": "A hands-on internship focused on Artificial Intelligence and Machine Learning, providing practical experience in developing AI/ML models, data analysis, model training, and implementing intelligent solutions to real-world problems using Pyt...",
+    "first_seen": "2026-12-27T07:17:30Z"
   }
 }
