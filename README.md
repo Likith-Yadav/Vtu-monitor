@@ -8,12 +8,11 @@ Telegram gets new listings, reposts, reopenings and updates, including roles und
 
 ## Telegram commands
 
-- `/priority` shows Free and Stipend AI roles around Bengaluru.
-- `/ai` shows AI matches in any location.
-- `/free` and `/stipend` select one type.
-- `/latest` opens the current filters. Buttons affect browsing only.
+- `/start`, `/priority` and `/latest` show Free and Stipend AI/ML listings in Bengaluru Urban and Rural. Tap a title to open VTU.
+- `/free` and `/stipend` narrow that view to one type. Choose **Both** to see both types again.
+- `/ai` shows AI matches across all locations.
 
-The bot uses the last saved snapshot when available. It omits missing, closed and past-deadline results from browsing.
+The menu reads the latest saved scan. It hides missing, closed, expired and under-scrutiny roles. Listings with AI keywords in the title appear first, ordered by when the watcher first saw them. VTU does not report remaining application slots. Menu choices do not change automatic alerts.
 
 ## GitHub Actions
 

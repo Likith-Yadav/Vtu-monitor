@@ -121,9 +121,64 @@ class WatcherTests(unittest.TestCase):
     def test_bot_combines_both_types(self):
         self.scan(self.base, listing(2, type="Stipend"), listing(3, title="HTML"))
         with patch.object(bot, "load_seen", side_effect=w.load_state):
-            rows = bot.fetch_matches({"ai", "blr", "free", "stipend"}, 5)
+            rows = bot.fetch_matches()
             self.assertEqual([r["type"] for r in rows], ["Stipend", "Free"])
-            self.assertIn("R&amp;D", bot.item_lines(rows)[0])
+            self.assertIn("R&amp;D", bot.item_lines(rows))
+
+
+class MenuTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.object(bot, "TELEGRAM_CHAT_ID", "10"))
+        self.post = self.enterContext(patch.object(bot, "api_post"))
+        self.seen = self.enterContext(patch.object(bot, "load_seen"))
+        self.seen.return_value = {
+            1: listing(), 2: listing(2, type="Stipend", stipend=7000, city={"name": "Bengaluru Urban"}),
+            3: listing(3, title="Site Supervisor"), 4: listing(4, city={"name": "Hubli"}),
+            5: listing(5, type="Paid"), 6: listing(6, deadline="2001-12-31"),
+            7: dict(listing(7), status="scrutiny"), 8: dict(listing(8), missing=True),
+            9: dict(listing(9), status="closed"),
+        }
+
+    def command(self, text):
+        bot.handle_update({"message": {"chat": {"id": 10}, "text": text}})
+        return self.post.call_args.args[1]
+
+    def tap(self, data):
+        bot.handle_update({"callback_query": {"id": "tap", "data": data,
+                           "message": {"message_id": 11, "chat": {"id": 10}}}})
+        method, payload = self.post.call_args.args
+        self.assertEqual(method, "editMessageText")
+        self.assertEqual(payload["message_id"], 11)
+        return payload
+
+    def test_start_and_old_buttons(self):
+        start = self.command("/start")
+        self.assertEqual(start["text"].count("<a href="), 2)
+        self.assertIn("Bangalore Rural", start["text"])
+        self.assertIn("Bengaluru Urban", start["text"])
+        self.assertIn("₹7000", start["text"])
+        self.assertNotIn("Hubli", start["text"])
+        self.assertEqual(self.tap("t|remote|1")["text"], start["text"])
+        self.assertIn("Hubli", self.command("/ai")["text"])
+        self.assertEqual(self.command("/start")["text"], start["text"])
+
+    def test_type_filters_and_paging(self):
+        self.seen.return_value = {i: listing(i, type="Stipend") for i in range(6)}
+        start = self.command("/start")
+        buttons = start["reply_markup"]["inline_keyboard"]
+        self.assertEqual([b["text"] for b in buttons[0]], ["✓ Both", "Free", "Stipend"])
+        self.assertEqual(len(buttons), 2)
+        self.assertIn("No matching", self.tap(buttons[0][1]["callback_data"])["text"])
+        stipend = self.tap(buttons[0][2]["callback_data"])
+        last = self.tap(stipend["reply_markup"]["inline_keyboard"][1][0]["callback_data"])
+        self.assertEqual(last["text"].count("<a href="), 1)
+        self.assertIn("Page 2 of 2", last["text"])
+        self.assertEqual(last["reply_markup"]["inline_keyboard"][1],
+                         [{"text": "‹ Previous", "callback_data": "roles|1|stipend|1"}])
+
+    def test_unauthorized_chat(self):
+        bot.handle_update({"message": {"chat": {"id": 99}, "text": "/start"}})
+        self.post.assert_not_called()
 
 
 class TransportTests(unittest.TestCase):

@@ -9,8 +9,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime
-from watcher import IST, is_ai, is_bengaluru, past_deadline
+from html import escape
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import quote
@@ -18,15 +17,15 @@ from urllib.parse import quote
 import requests
 from dotenv import load_dotenv
 
+from watcher import is_ai, is_bengaluru, past_deadline
+
 load_dotenv()
 
-API_BASE = "https://vtuapi.internyet.in/api/v2/internships"
 SITE_BASE = "https://vtu.internyet.in"
 STATE_FILE = Path(os.getenv("STATE_FILE", "seen.json"))
 OFFSET_FILE = Path(os.getenv("BOT_OFFSET_FILE", "bot_offset.json"))
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-PAGE_SIZE = 18
 PER_PAGE = 5
 
 logging.basicConfig(
@@ -36,19 +35,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("internyet-bot")
 
-# Toggle buttons. Each key maps to a label; active filters are combined (AND).
-TOGGLES = {
-    "free": "Free",
-    "stipend": "Stipend",
-    "blr": "Bengaluru",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
-    "onsite": "Onsite",
-    "ai": "AI",
-    "vac": "Vacancy",
-    "today": "Today",
-}
-DEFAULT_TOGGLES = ("free", "stipend")
+KINDS = {"both": "Both", "free": "Free", "stipend": "Stipend"}
 
 
 def allowed_chats() -> set:
@@ -87,227 +74,109 @@ def load_seen() -> Dict[str, dict]:
         return {}
 
 
-def today_ist() -> str:
-    return datetime.now(IST).strftime("%Y-%m-%d")
+def fetch_matches(kind: str = "both", local: bool = True) -> List[dict]:
+    """Browse the same complete, saved scan as the watcher."""
+    matches = []
+    for rec in load_seen().values():
+        if ("listing_id" not in rec or rec.get("missing") or rec.get("status") != "open"
+                or rec["type"] not in ("Free", "Stipend") or past_deadline(rec)):
+            continue
+        if kind != "both" and rec["type"].lower() != kind:
+            continue
+        if local and not is_bengaluru(rec):
+            continue
+        if is_ai(rec):
+            matches.append(rec)
+    # Direct title matches first, then roles mentioning AI only in other fields.
+    matches.sort(key=lambda r: (is_ai({"title": r["title"]}), r.get("first_seen") or "",
+                                r["listing_id"]), reverse=True)
+    return matches
 
 
-def api_get(params: dict) -> dict:
-    r = requests.get(API_BASE, params=params, timeout=30,
-                     headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-    return r.json()
-
-
-def matches_local(item: dict, toggles: set, seen: Dict[str, dict]) -> bool:
-    if "blr" in toggles and not is_bengaluru(item):
-        return False
-    if "ai" in toggles and not is_ai(item):
-        return False
-    if "vac" in toggles and not item.get("total_positions"):
-        return False
-    if "today" in toggles:
-        rec = seen.get(item.get("slug") or "") or {}
-        if not rec.get("first_seen") or datetime.fromisoformat(rec["first_seen"]).astimezone(IST).date().isoformat() != today_ist():
-            return False
-    return True
-
-
-def fetch_matches(toggles: set, max_items: int) -> List[dict]:
-    """Fetch latest Free/Stipend items from the API matching the toggles."""
-    types = [t for t in ("Free", "Stipend") if t.lower() in toggles]
-    if not types:
-        types = ["Free", "Stipend"]
-    modes = [m for m in ("Remote", "Hybrid", "Onsite") if m.lower() in toggles]
-    city_ids = [224, 1] if "blr" in toggles else [None]
-
-    seen = load_seen()
-    # Use the complete snapshot so Free results never crowd out Stipend.
-    if any("listing_id" in item for item in seen.values()):
-        matches = []
-        for rec in seen.values():
-            if ("listing_id" not in rec or rec.get("missing") or rec["status"] == "closed"
-                    or rec["type"] not in types or (modes and rec["mode"] not in modes)
-                    or past_deadline(rec)):
-                continue
-            item = dict(rec, slug=rec["id"], city={"name": rec["location"]}, work_mode=rec["mode"],
-                        company={"name": rec["company"], "is_under_scrutiny": rec["status"] == "scrutiny"})
-            if matches_local(item, toggles, seen):
-                matches.append(item)
-        matches.sort(key=lambda row: row["listing_id"], reverse=True)
-        return matches[:max_items]
-
-    out: List[dict] = []
-    for itype in types:
-        for mode in (modes or [None]):
-            for city_id in city_ids:
-                page = 1
-                while len(out) < max_items:
-                    params = {"internship_type": itype, "sort_by": "latest", "page": page}
-                    if mode:
-                        params["internship_mode"] = mode
-                    if city_id:
-                        params["city_id"] = city_id
-                    try:
-                        data = api_get(params)
-                    except Exception as exc:
-                        log.error("API fetch failed: %s", type(exc).__name__)
-                        return out
-                    rows = data.get("data", [])
-                    for it in rows:
-                        if matches_local(it, toggles, seen):
-                            out.append(it)
-                            if len(out) >= max_items:
-                                break
-                    if len(out) >= max_items or not rows:
-                        break
-                    if not data.get("meta", {}).get("pagination", {}).get("has_more"):
-                        break
-                    page += 1
-                if len(out) >= max_items:
-                    break
-            if len(out) >= max_items:
-                break
-        if len(out) >= max_items:
-            break
-    # dedupe keeping order
-    uniq: Dict[str, dict] = {}
-    for it in out:
-        uniq.setdefault(it.get("slug") or str(it.get("id")), it)
-    return list(uniq.values())
-
-
-def escape(text: str) -> str:
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def item_lines(items: List[dict]) -> tuple[str, list]:
+def item_lines(items: List[dict]) -> str:
     lines = []
-    buttons = []
-    for it in items:
-        slug = it.get("slug", "")
-        title = it.get("title", "Untitled")
-        comp = (it.get("company") or {}).get("name") or "Unknown"
-        city = (it.get("city") or {}).get("name") or "Not specified"
-        mode = it.get("work_mode") or "-"
-        typ = it.get("type") or "-"
-        pay = ""
-        if it.get("stipend_or_fee"):
-            pay = " | " + escape(it["stipend_or_fee"])
-        elif it.get("stipend"):
-            pay = f" | Stipend: Rs {it['stipend']}"
-        elif it.get("fee"):
-            pay = f" | Fee: Rs {it['fee']}"
-        vac = it.get("total_positions")
-        vac_txt = f" | Vacancy: {vac} positions" if vac else ""
-        dl = it.get("deadline") or "-"
-        scrutinised = bool((it.get("company") or {}).get("is_under_scrutiny"))
-        state = " <i>[Under Scrutiny]</i>" if scrutinised else ""
+    for row in items:
+        slug = quote(row["id"], safe="+%")
+        title = escape(row["title"])
+        company = escape(row["company"] or "Company unspecified")
+        pay = row["type"]
+        if pay == "Stipend" and row["stipend_or_fee"]:
+            pay += " " + row["stipend_or_fee"].replace("Rs ", "₹")
+        details = [pay, row["location"], row["mode"]]
+        if row["deadline"]:
+            details.append("Due " + row["deadline"])
         lines.append(
-            f"<b>{escape(title)}</b>{state}\n"
-            f"{escape(comp)} | {escape(typ)} | {escape(city)} | {escape(mode)}{pay}{vac_txt}\n"
-            f"Deadline: {escape(dl)}"
+            f'<a href="{SITE_BASE}/internships/{slug}"><b>{title}</b></a>\n'
+            f'{company}\n{escape(" · ".join(filter(None, details)))}'
         )
-        buttons.append([{"text": f"Apply: {title[:40]}", "url": f"{SITE_BASE}/internships/{quote(slug, safe='+%')}"}])
-    return ("\n\n".join(lines) if lines else "No listings found for this filter."), buttons
+    return "\n\n".join(lines) or "No matching listings right now."
 
 
-def keyboard(toggles: set, page: int, apply_btns: list) -> list:
-    def tb(k: str) -> dict:
-        label = TOGGLES[k]
-        return {"text": ("[x] " if k in toggles else "") + label, "callback_data": f"t|{k}|{page}"}
+def keyboard(kind: str, local: bool, page: int, pages: int) -> list:
+    # Store the selection on each message so buttons survive runner restarts.
+    def button(label, selection, target):
+        return {"text": label, "callback_data": f"roles|{int(local)}|{selection}|{target}"}
 
-    rows = [
-        [tb("free"), tb("stipend"), tb("blr"), tb("remote")],
-        [tb("hybrid"), tb("onsite"), tb("ai"), tb("vac")],
-        [tb("today")],
-        [
-            {"text": "Prev", "callback_data": f"p|{page}"},
-            {"text": f"Page {page}", "callback_data": "noop"},
-            {"text": "Next", "callback_data": f"n|{page}"},
-        ],
-    ]
-    return rows + apply_btns
-
-
-# In-memory per-chat toggle state (survives in the long-running loop process).
-CHAT_TOGGLES: Dict[str, set] = {}
+    rows = [[button(("✓ " if kind == key else "") + label, key, 1)
+             for key, label in KINDS.items()]]
+    nav = []
+    if page > 1:
+        nav.append(button("‹ Previous", kind, page - 1))
+    if page < pages:
+        nav.append(button("Next ›", kind, page + 1))
+    if nav:
+        rows.append(nav)
+    return rows
 
 
-def get_toggles(chat_id: str) -> set:
-    return CHAT_TOGGLES.setdefault(chat_id, set(DEFAULT_TOGGLES))
-
-
-def toggle(chat_id: str, key: str) -> set:
-    toggles = get_toggles(chat_id)
-    if key in toggles:
-        toggles.discard(key)
+def render(chat_id: str, kind: str = "both", local: bool = True, page: int = 1,
+           message_id: Optional[int] = None) -> None:
+    items = fetch_matches(kind, local)
+    pages = max(1, (len(items) + PER_PAGE - 1) // PER_PAGE)
+    page = min(max(1, page), pages)
+    area = "Bengaluru Urban &amp; Rural" if local else "All locations"
+    header = f"<b>AI / ML internships</b> · {area}"
+    if pages > 1:
+        header += f"\nPage {page} of {pages}"
+    body = item_lines(items[(page - 1) * PER_PAGE:page * PER_PAGE])
+    text = header + "\n\n" + body
+    if items:
+        text += "\n\n<i>Tap a title to view it on VTU. Remaining spots are unverified.</i>"
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+               "disable_web_page_preview": True,
+               "reply_markup": {"inline_keyboard": keyboard(kind, local, page, pages)}}
+    if message_id is not None:
+        api_post("editMessageText", dict(payload, message_id=message_id))
     else:
-        if key == "free" and "stipend" in toggles:
-            toggles.discard("stipend")
-        if key == "stipend" and "free" in toggles:
-            toggles.discard("free")
-        toggles.add(key)
-    return toggles
-
-
-def render(chat_id: str, page: int = 1, message_id: Optional[int] = None) -> None:
-    toggles = get_toggles(chat_id)
-    max_items = page * PER_PAGE
-    items = fetch_matches(toggles, max_items)
-    page_items = items[(page - 1) * PER_PAGE: page * PER_PAGE]
-    labels = ", ".join(TOGGLES[k] for k in TOGGLES if k in toggles) or "All"
-    text, apply_btns = item_lines(page_items)
-    header = f"<b>Latest internships</b> - {escape(labels)} (page {page})\n\n"
-    text = header + text
-    if len(text) > 4000:
-        text = text[:4000] + "..."
-    reply_markup = {"inline_keyboard": keyboard(toggles, page, apply_btns)}
-    if message_id:
-        api_post("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text,
-                                    "parse_mode": "HTML", "reply_markup": reply_markup})
-    else:
-        api_post("sendMessage", {"chat_id": chat_id, "text": text,
-                                "parse_mode": "HTML", "reply_markup": reply_markup})
+        api_post("sendMessage", payload)
 
 
 def handle_update(upd: dict) -> None:
-    if "callback_query" in upd:
-        cq = upd["callback_query"]
-        chat_id = str(cq["message"]["chat"]["id"])
+    cq = upd.get("callback_query")
+    msg = (cq or upd).get("message") or {}
+    chat_id = str((msg.get("chat") or {}).get("id", ""))
+    if cq:
         api_post("answerCallbackQuery", {"callback_query_id": cq["id"]})
-        if chat_id not in allowed_chats():
-            return
+    if chat_id not in allowed_chats():
+        return
+    if cq:
         data = cq.get("data", "")
-        mid = cq["message"]["message_id"]
-        if data == "noop":
-            return
-        parts = data.split("|")
-        if parts[0] == "t" and len(parts) >= 2:
-            toggle(chat_id, parts[1])
-            render(chat_id, 1, mid)
-        elif parts[0] in ("p", "n") and len(parts) >= 2:
-            page = max(1, int(parts[1]) + (1 if parts[0] == "n" else -1))
-            render(chat_id, page, mid)
+        match = re.fullmatch(r"roles\|([01])\|(both|free|stipend)\|(\d{1,6})", data)
+        if match:
+            local, kind, page = match.groups()
+            render(chat_id, kind, local == "1", int(page), msg["message_id"])
+        elif data.startswith(("t|", "p|", "n|")) or data == "noop":
+            # Replace an older menu when one of its filters is tapped.
+            render(chat_id, message_id=msg["message_id"])
         return
 
-    msg = upd.get("message") or {}
-    chat_id = str((msg.get("chat") or {}).get("id", ""))
-    if not chat_id or chat_id not in allowed_chats():
-        return
-    text = (msg.get("text") or "").strip().lower()
-    if text.startswith("/start") or text.startswith("/latest"):
-        render(chat_id, 1)
-    elif text.startswith("/priority"):
-        CHAT_TOGGLES[chat_id] = {"free", "stipend", "ai", "blr"}
-        render(chat_id, 1)
-    elif text.startswith("/ai"):
-        CHAT_TOGGLES[str(chat_id)] = {"free", "stipend", "ai"}
-        render(chat_id, 1)
-    elif text.startswith("/free"):
-        CHAT_TOGGLES[chat_id] = {"free"}
-        render(chat_id, 1)
-    elif text.startswith("/stipend"):
-        CHAT_TOGGLES[chat_id] = {"stipend"}
-        render(chat_id, 1)
+    command = (msg.get("text") or "").strip().lower().partition(" ")[0].partition("@")[0]
+    if command in ("/start", "/priority", "/latest"):
+        render(chat_id)
+    elif command in ("/free", "/stipend"):
+        render(chat_id, kind=command[1:])
+    elif command == "/ai":
+        render(chat_id, local=False)
 
 
 def poll(once: bool = False) -> None:
