@@ -2,8 +2,8 @@ name: VTU Internyet Watcher
 
 on:
   push:
-    paths-ignore:
-      - seen.json
+    branches: [main]
+    paths-ignore: [seen.json]
   workflow_dispatch:
     inputs:
       test_telegram:
@@ -16,11 +16,10 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
-  group: vtu-watcher
-  cancel-in-progress: true
+  group: ${{ inputs.test_telegram && 'vtu-test' || 'vtu-watcher' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   watch:
@@ -32,52 +31,37 @@ jobs:
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+      REQUIRE_TELEGRAM: "true"
       ALLOWED_TYPES: free,stipend
-      VACANCY_REQUIRED: "true"
       DOMAIN_KEYWORDS: ""
-      MAX_PAGES: "10"
       STATE_FILE: seen.json
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-      - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
-      - name: Telegram test (only if test_telegram input is true)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_telegram }}
+      - name: Test alert logic offline
+        run: python -m unittest -v test_watcher
+      - name: Test Telegram
+        if: ${{ inputs.test_telegram }}
         run: python watcher.py --test-telegram
-
-      - name: Watch loop (checks every 3 min for ~5 hours, then relaunches itself)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_telegram) }}
+      - name: Check VTU, deliver pending alerts and save progress
+        if: ${{ !inputs.test_telegram }}
+        run: bash check_once.sh
+      - name: Keep bot online and repeat scans for five hours
+        if: ${{ !inputs.test_telegram }}
         run: |
-          set +e
-          END=$((SECONDS + 18000))
-          PAGE_N=0
+          set -e
           python bot.py &
-          BOT_PID=$!
-          while [ $SECONDS -lt $END ]; do
-            PAGE_N=$((PAGE_N + 1))
-            echo "=== run $PAGE_N at $(date -u) ==="
-            python watcher.py --once
-            if [ -f seen.json ] && [ -n "$(git status --porcelain seen.json)" ]; then
-              git config user.name "internyet-bot"
-              git config user.email "internyet-bot@users.noreply.github.com"
-              git add seen.json
-              git commit -m "chore: update seen internships" || true
-              git pull --rebase origin main || true
-              git push || true
-            fi
+          bot=$!
+          trap 'kill "$bot" 2>/dev/null || true' EXIT
+          end=$((SECONDS + 18000))
+          while (( SECONDS < end )); do
             sleep 180
+            kill -0 "$bot"
+            bash check_once.sh
           done
-          kill $BOT_PID 2>/dev/null || true
-          echo "=== 5-hour window done; cron will relaunch ==="

@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""VTU Internyet Watcher: alerts via Telegram and/or Gmail when Free/Stipend internships open.
-
-Uses Playwright Chromium on the direct filtered URLs (?internshipType=Stipend and ?internshipType=Free),
-infinite-scrolls to load every card, keys items by full URL slug (not company ID prefix), and alerts on
-both new open listings and Under Scrutiny / Closed -> Apply Now transitions.
-"""
-
+"""Monitor the complete VTU Internyet Free and Stipend feeds."""
 
 from __future__ import annotations
 
@@ -17,16 +11,20 @@ import re
 import smtplib
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from html import escape
 from pathlib import Path
 from typing import Dict, List, Optional
-from urllib.parse import urljoin
+from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 load_dotenv()
 
@@ -43,41 +41,18 @@ GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "").strip(
 ALERT_EMAIL_TO = os.getenv("ALERT_EMAIL_TO", "").strip() or GMAIL_ADDRESS
 
 CHECK_INTERVAL_SECONDS = int(os.getenv("CHECK_INTERVAL_SECONDS", "180"))
-MAX_PAGES = int(os.getenv("MAX_PAGES", "10"))
 REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "30"))
-USE_PLAYWRIGHT = os.getenv("USE_PLAYWRIGHT", "auto").strip().lower()  # auto | true | false
-
-ALLOWED_TYPES = {
-    x.strip().lower()
-    for x in os.getenv("ALLOWED_TYPES", "free,stipend").split(",")
-    if x.strip()
-}
-LOCATION_KEYWORDS = [
-    x.strip().lower()
-    for x in os.getenv("LOCATION_KEYWORDS", "bengaluru,bangalore,remote,hybrid").split(",")
-    if x.strip()
-]
-DOMAIN_KEYWORDS = [
-    x.strip().lower()
-    for x in os.getenv("DOMAIN_KEYWORDS", "").split(",")
-    if x.strip()
-]
-NOTIFY_ON_SCRUTINY = os.getenv("NOTIFY_ON_SCRUTINY", "false").lower() in ("1", "true", "yes")
-VACANCY_REQUIRED = os.getenv("VACANCY_REQUIRED", "false").lower() in ("1", "true", "yes")
-INCLUDE_UNSPECIFIED_LOCATION = os.getenv("INCLUDE_UNSPECIFIED_LOCATION", "true").lower() in (
-    "1",
-    "true",
-    "yes",
+ALLOWED_TYPES = {x.strip().lower() for x in os.getenv("ALLOWED_TYPES", "free,stipend").split(",") if x.strip()}
+DOMAIN_KEYWORDS = [x.strip().lower() for x in os.getenv("DOMAIN_KEYWORDS", "").split(",") if x.strip()]
+CATCH_UP_DAYS = int(os.getenv("CATCH_UP_DAYS", "7"))
+IST = ZoneInfo("Asia/Kolkata")
+AI_PATTERN = re.compile(
+    r"\b(?:ai|ml|aiml|gen[ -]?ai|ai[ -]?ml|generative ai|artificial intelligence|"
+    r"machine learning|deep learning|computer vision|neural networks?|"
+    r"natural language processing|nlp|llms?|large language models?|agentic ai|chatbots?)\b",
+    re.I,
 )
-
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/126.0.0.0 Safari/537.36"
-    ),
-    "Accept-Language": "en-US,en;q=0.9",
-}
+BLR_PATTERN = re.compile(r"\b(?:bengaluru|bangalore|bengalooru|bangaluru|blr)\b", re.I)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -85,10 +60,6 @@ logging.basicConfig(
     datefmt="%Y-%m-%d %H:%M:%S",
 )
 log = logging.getLogger("internyet-watcher")
-
-
-def escape_html(text: str) -> str:
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def strip_html(html_text: str) -> str:
@@ -99,32 +70,38 @@ def strip_html(html_text: str) -> str:
 
 
 def send_telegram(message_html: str, reply_markup: Optional[dict] = None) -> bool:
-    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
-        log.info("Telegram not configured; skipping Telegram alert.")
+    chats = set(re.split(r"[\s,]+", TELEGRAM_CHAT_ID)) - {""}
+    if not TELEGRAM_BOT_TOKEN or not chats:
+        log.error("Telegram credentials are incomplete.")
         return False
-
-    chat_ids = [c.strip() for c in re.split(r"[\s,]+", TELEGRAM_CHAT_ID) if c.strip()]
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    any_ok = False
-    for chat_id in chat_ids:
-        payload = {
-            "chat_id": chat_id,
-            "text": message_html,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": False,
-        }
+    delivered = 0
+    for chat in chats:
+        payload = {"chat_id": chat, "text": message_html, "parse_mode": "HTML",
+                   "disable_web_page_preview": True}
         if reply_markup:
             payload["reply_markup"] = reply_markup
-        try:
-            resp = requests.post(url, json=payload, timeout=15)
-            if resp.status_code != 200:
-                log.error("Telegram API error %s for chat %s: %s", resp.status_code, chat_id, resp.text)
-                continue
-            log.info("Telegram alert sent to %s.", chat_id)
-            any_ok = True
-        except requests.RequestException as exc:
-            log.error("Telegram request failed for chat %s: %s", chat_id, exc)
-    return any_ok
+        for attempt in range(3):
+            try:
+                response = requests.post(url, json=payload, timeout=20)
+                data = response.json()
+                if response.ok and data.get("ok") is True:
+                    delivered += 1
+                    break
+                code = data.get("error_code", response.status_code)
+                log.error("Telegram rejected message (code %s)", code)
+                if code != 429 and code < 500:
+                    break
+                delay = (data.get("parameters") or {}).get("retry_after", 2 ** attempt)
+            except (requests.RequestException, ValueError) as exc:
+                # A requests exception can contain the bot token in its URL.
+                log.error("Telegram request failed (%s)", type(exc).__name__)
+                delay = 2 ** attempt
+            if attempt < 2:
+                time.sleep(delay)
+    log.info("Telegram accepted message for %d/%d chats", delivered, len(chats))
+    return delivered == len(chats)
+
 
 def send_gmail(subject: str, message_html: str) -> bool:
     if not GMAIL_ADDRESS or not GMAIL_APP_PASSWORD or not ALERT_EMAIL_TO:
@@ -150,28 +127,31 @@ def send_gmail(subject: str, message_html: str) -> bool:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
             server.login(GMAIL_ADDRESS, GMAIL_APP_PASSWORD)
             server.sendmail(GMAIL_ADDRESS, recipients, msg.as_string())
-        log.info("Gmail alert sent to %s.", ", ".join(recipients))
+        log.info("Gmail alert sent.")
         return True
     except (smtplib.SMTPException, OSError) as exc:
         log.error("Gmail send failed: %s", exc)
         return False
 
 
-def send_notifications(subject: str, message_html: str) -> None:
-    tg_ok = send_telegram(message_html)
-    em_ok = send_gmail(subject, message_html)
-    if not tg_ok and not em_ok:
-        log.warning("No notification channel succeeded. Message was:\n%s", strip_html(message_html))
+def send_notifications(subject: str, message_html: str) -> bool:
+    telegram = bool(TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID or os.getenv("REQUIRE_TELEGRAM") == "true")
+    if telegram and not send_telegram(message_html):
+        return False
+    if GMAIL_ADDRESS and GMAIL_APP_PASSWORD:
+        mail_ok = send_gmail(subject, message_html)
+        return telegram or mail_ok
+    return telegram
 
 
 def load_state() -> Dict[str, dict]:
     if not STATE_FILE.exists():
         return {}
-    try:
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError) as exc:
-        log.warning("Could not read %s (%s). Starting fresh.", STATE_FILE, exc)
-        return {}
+    # Never overwrite a damaged snapshot with a silent new baseline.
+    state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    if not isinstance(state, dict) or not all(isinstance(v, dict) for v in state.values()):
+        raise ValueError("Invalid watcher state")
+    return state
 
 
 def save_state(state: Dict[str, dict]) -> None:
@@ -180,513 +160,219 @@ def save_state(state: Dict[str, dict]) -> None:
     os.replace(tmp, STATE_FILE)
 
 
-def extract_field(text: str, label: str) -> str:
-    pattern = rf"{re.escape(label)}\s*:?\s*([^\n]+)"
-    match = re.search(pattern, text, flags=re.IGNORECASE)
-    return match.group(1).strip() if match else ""
+def is_ai(item: dict) -> bool:
+    text = " ".join(str(item.get(k) or "") for k in (
+        "title", "category", "categories", "skills", "description", "raw_snippet"
+    ))
+    return bool(AI_PATTERN.search(text))
 
 
-def title_from_slug(slug: str) -> str:
-    cleaned = re.sub(r"^\d+-", "", slug)
-    cleaned = cleaned.replace("-+-", " + ").replace("-", " ")
-    return re.sub(r"\s+", " ", cleaned).strip().title()
+def is_bengaluru(item: dict) -> bool:
+    return bool(BLR_PATTERN.search(item.get("location") or (item.get("city") or {}).get("name") or ""))
 
 
-def detect_status(text: str) -> str:
-    lower = text.lower()
-    if any(
-        phrase in lower
-        for phrase in ("under scrutiny", "scrutiny", "pending approval", "awaiting approval")
-    ):
-        return "scrutiny"
-    if any(
-        phrase in lower
-        for phrase in (
-            "closed or removed",
-            "not available",
-            "maximum application",
-            "max application",
-            "applications closed",
-            "application closed",
-            "applications full",
-            "no longer accepting",
-        )
-    ):
-        return "closed"
-    if "apply now" in lower:
-        return "open"
-    return "unknown"
-
-
-def detect_type(lines: List[str], full_text: str) -> str:
-    for ln in lines[:6]:
-        tok = ln.strip().lower()
-        if tok == "stipend":
-            return "Stipend"
-        if tok == "free":
-            return "Free"
-        if tok == "paid":
-            return "Paid"
-
-    lower = full_text.lower()
-    if re.search(r"\bfees?\s*:?\s*₹?\s*[1-9]", lower) or "internship type: paid" in lower:
-        return "Paid"
-    if re.search(r"\bstipend\s*:?\s*₹?\s*[1-9]", lower) or "internship type: stipend" in lower:
-        return "Stipend"
-    if "internship type: free" in lower:
-        return "Free"
-    if re.search(r"\bstipend\b", lower) and not re.search(r"\bno stipend\b", lower):
-        return "Stipend"
-    if re.search(r"\bfree\b", lower):
-        return "Free"
-    if re.search(r"\bpaid\b", lower):
-        return "Paid"
-    return "Unknown"
-
-
-def unique_internship_slugs(node) -> set:
-    slugs = set()
-    for a in node.select('a[href*="/internships/"]'):
-        h = (a.get("href") or "").split("?")[0].split("#")[0].rstrip("/")
-        m = re.search(r"/internships/([^/]+)$", h)
-        if m:
-            slugs.add(m.group(1))
-    return slugs
-
-
-def find_card_container(anchor):
-    best = anchor
-    current_slugs = unique_internship_slugs(anchor)
-    node = anchor
-    for _ in range(7):
-        parent = getattr(node, "parent", None)
-        if parent is None:
-            break
-        parent_slugs = unique_internship_slugs(parent)
-        if len(parent_slugs) > max(1, len(current_slugs)):
-            break
-        text_len = len(parent.get_text(" ", strip=True))
-        if text_len > 3500:
-            break
-        best = parent
-        node = parent
-    return best
-
-
-def parse_listing_page(html: str) -> Dict[str, dict]:
-    soup = BeautifulSoup(html, "html.parser")
-    items: Dict[str, dict] = {}
-
-    for link in soup.select('a[href*="/internships/"]'):
-        href = (link.get("href") or "").strip()
-        if not href or href.rstrip("/").endswith("/internships"):
-            continue
-        clean_href = href.split("?")[0].split("#")[0].rstrip("/")
-        match = re.search(r"/internships/(\d+-[^/]+|\d+)$", clean_href)
-        if not match:
-            continue
-
-        item_id = match.group(1)
-        full_url = urljoin(BASE_URL, clean_href)
-        card = find_card_container(link)
-        raw_lines = [ln.strip() for ln in card.get_text("\n", strip=True).splitlines() if ln.strip()]
-        card_text = "\n".join(raw_lines)
-
-        title = ""
-        heading = card.select_one("h1, h2, h3, h4, h5")
-        if heading:
-            title = heading.get_text(" ", strip=True)
-        if not title:
-            link_text = link.get_text(" ", strip=True)
-            bad_prefix = (
-                "internship location:",
-                "work mode:",
-                "duration:",
-                "apply now",
-                "view details",
-                "read more",
-            )
-            if link_text and len(link_text) <= 140 and not link_text.lower().startswith(bad_prefix):
-                title = link_text
-        if not title:
-            for ln in raw_lines[:6]:
-                low = ln.lower()
-                if low not in ("free", "paid", "stipend", "under scrutiny") and not low.startswith(("at ", "internship location:")):
-                    title = ln
-                    break
-        if not title:
-            title = title_from_slug(item_id)
-
-        company = ""
-        comp_match = re.search(r"^at\s+([^\n]+)", card_text, flags=re.IGNORECASE | re.MULTILINE)
-        if comp_match:
-            company = comp_match.group(1).strip()
-
-        deadline = ""
-        dl_match = re.search(r"Apply by\s+(\d{4}-\d{2}-\d{2})", card_text, flags=re.IGNORECASE)
-        if dl_match:
-            deadline = dl_match.group(1)
-
-        stipend_or_fee = extract_field(card_text, "Stipend") or extract_field(card_text, "Fees")
-        location = extract_field(card_text, "Internship Location")
-        mode = extract_field(card_text, "Work mode")
-        duration = extract_field(card_text, "Duration")
-        item_type = detect_type(raw_lines, card_text)
-        status = detect_status(card_text)
-
-        existing = items.get(item_id)
-        if existing and existing.get("status") == "open" and status != "open":
-            continue
-
-        items[item_id] = {
-            "id": item_id,
-            "title": title[:140],
-            "company": company[:100],
-            "type": item_type,
-            "status": status,
-            "location": location,
-            "mode": mode,
-            "duration": duration,
-            "stipend_or_fee": stipend_or_fee,
-            "deadline": deadline,
-            "url": full_url,
-            "raw_snippet": " ".join(raw_lines)[:500],
-        }
-
-    return items
-
-
-def _api_get(params: dict, timeout: int = 30) -> Optional[dict]:
-    try:
-        r = requests.get(API_URL, params=params, timeout=timeout,
-                         headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-        if r.status_code != 200:
-            log.warning("API GET %s -> HTTP %s", params, r.status_code)
-            return None
-        return r.json()
-    except requests.RequestException as exc:
-        log.warning("API GET %s failed: %s", params, exc)
-        return None
-
-
-def fetch_from_api() -> Dict[str, dict]:
-    """Fetch all Free + Stipend listings from the public API (fast, ~55 calls)."""
-    items: Dict[str, dict] = {}
-    for itype in ("Free", "Stipend"):
-        page = 1
-        while True:
-            data = _api_get({"internship_type": itype, "page": page})
-            if not data:
-                break
-            for d in data.get("data", []):
-                slug = d.get("slug") or ""
-                if not slug:
-                    continue
-                city = ((d.get("city") or {}).get("name") or "").strip()
-                company = d.get("company") or {}
-                under_scrutiny = bool(company.get("is_under_scrutiny"))
-                stipend = d.get("stipend")
-                fee = d.get("fee")
-                amount = ""
-                if stipend not in (None, ""):
-                    amount = f"Rs {stipend}"
-                elif fee not in (None, ""):
-                    amount = f"Rs {fee}"
-                items[slug] = {
-                    "id": slug,
-                    "title": (d.get("title") or "")[:140],
-                    "company": (company.get("name") or "")[:100],
-                    "type": d.get("type") or itype,
-                    "status": "scrutiny" if under_scrutiny else "open",
-                    "location": city,
-                    "mode": d.get("work_mode") or "",
-                    "duration": str(d.get("duration") or ""),
-                    "stipend_or_fee": amount,
-                    "deadline": d.get("deadline") or "",
-                    "total_positions": d.get("total_positions"),
-                    "url": f"{BASE_URL}/internships/{slug}",
-                    "raw_snippet": (d.get("description") or "")[:500],
-                }
-            if not data.get("meta", {}).get("pagination", {}).get("has_more"):
-                break
-            page += 1
-    return items
-
-
-def fetch_with_requests(session: requests.Session) -> Dict[str, dict]:
-    all_items: Dict[str, dict] = {}
-    for page in range(1, MAX_PAGES + 1):
-        url = DEFAULT_LIST_URL if page == 1 else f"{DEFAULT_LIST_URL}?page={page}"
-        try:
-            resp = session.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
-            log.info("requests GET %s -> HTTP %s (%d bytes)", url, resp.status_code, len(resp.text))
-            if resp.status_code != 200:
-                break
-        except requests.RequestException as exc:
-            log.warning("requests failed for %s: %s", url, exc)
-            break
-
-        page_items = parse_listing_page(resp.text)
-        if page == 1 and not page_items:
-            soup = BeautifulSoup(resp.text, "html.parser")
-            title_text = soup.title.get_text(strip=True) if soup.title else "(no title)"
-            sample_text = soup.get_text(" ", strip=True)[:240]
-            log.warning("requests found 0 cards. Title=%r | Sample=%r", title_text, sample_text)
-            break
-
-        new_on_page = {k: v for k, v in page_items.items() if k not in all_items}
-        all_items.update(page_items)
-        log.info("requests page %d: %d cards (%d new)", page, len(page_items), len(new_on_page))
-        if page > 1 and not new_on_page:
-            break
-        time.sleep(0.8)
-
-    return all_items
-
-
-def scroll_to_load_all(page, max_scrolls: int = 30) -> None:
-    prev_count = 0
-    stable_rounds = 0
-    for _ in range(max_scrolls):
-        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        page.wait_for_timeout(1500)
-        count = page.locator('a[href*="/internships/"]').count()
-        if count <= prev_count:
-            stable_rounds += 1
-            if stable_rounds >= 2:
-                break
-        else:
-            stable_rounds = 0
-            prev_count = count
-
-
-def fetch_with_playwright() -> Dict[str, dict]:
-    try:
-        from playwright.sync_api import sync_playwright, TimeoutError as PwTimeout
-    except ImportError:
-        log.error("Playwright is not installed. Run: pip install playwright && playwright install chromium")
-        return {}
-
-    filter_urls = [
-        f"{DEFAULT_LIST_URL}?internshipType=Stipend",
-        f"{DEFAULT_LIST_URL}?internshipType=Free",
-    ]
-
-    all_items: Dict[str, dict] = {}
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent=HEADERS["User-Agent"],
-            locale="en-US",
-            viewport={"width": 1366, "height": 900},
-        )
-        page = context.new_page()
-
-        for target_url in filter_urls:
-            try:
-                log.info("Playwright opening %s ...", target_url)
-                page.goto(target_url, wait_until="networkidle", timeout=REQUEST_TIMEOUT * 1000)
-            except PwTimeout:
-                log.warning("networkidle timed out on %s; continuing with DOM...", target_url)
-            except Exception as exc:
-                log.error("Playwright navigation failed for %s: %s", target_url, exc)
-                continue
-
-            try:
-                page.wait_for_selector('a[href*="/internships/"]', timeout=12000)
-            except PwTimeout:
-                log.warning("No /internships/ links found on %s", target_url)
-                continue
-
-            scroll_to_load_all(page)
-            page_items = parse_listing_page(page.content())
-            new_on_filter = {k: v for k, v in page_items.items() if k not in all_items}
-            all_items.update(page_items)
-            log.info("Loaded %d cards (%d new) from %s", len(page_items), len(new_on_filter), target_url)
-
-        browser.close()
-
-    return all_items
-
-
-def fetch_all_listings(session: requests.Session) -> Dict[str, dict]:
-    items = fetch_from_api()
-    if items:
-        return items
-    log.info("API fetch returned nothing; falling back to Playwright...")
-    return fetch_with_playwright()
-
-
-def is_allowed_place(item: dict) -> bool:
-    """Bengaluru/Bangalore (Urban or Rural) onsite/hybrid, or Remote anywhere."""
-    mode = (item.get("mode") or "").lower()
-    loc = (item.get("location") or "").lower()
-    if "remote" in mode:
-        return True
-    if ("bengaluru" in loc or "bangalore" in loc) and any(w in mode for w in ("onsite", "on-site", "hybrid")):
-        return True
-    return False
+def priority(item: dict) -> int:
+    return 2 * int(is_bengaluru(item)) + int(is_ai(item))
 
 
 def matches_filters(item: dict) -> bool:
-    item_type = item.get("type", "Unknown").lower()
-    if ALLOWED_TYPES and item_type not in ALLOWED_TYPES:
+    kind = (item.get("type") or "").lower()
+    if kind not in {"free", "stipend"} or (ALLOWED_TYPES and kind not in ALLOWED_TYPES):
         return False
-
-    if not is_allowed_place(item):
-        return False
-
-    if VACANCY_REQUIRED and not item.get("total_positions"):
-        return False
-
-    if DOMAIN_KEYWORDS:
-        haystack = " ".join(
-            [
-                item.get("title", ""),
-                item.get("company", ""),
-                item.get("location", ""),
-                item.get("mode", ""),
-                item.get("raw_snippet", ""),
-            ]
-        ).lower()
-        if not any(kw in haystack for kw in DOMAIN_KEYWORDS):
-            return False
-
-    return True
+    if not DOMAIN_KEYWORDS:
+        return True
+    text = " ".join(str(item.get(k) or "") for k in ("title", "company", "category", "raw_snippet")).lower()
+    return any(is_ai(item) if kw == "ai" else kw in text for kw in DOMAIN_KEYWORDS)
 
 
-def now_iso() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def normalize(row: dict) -> dict:
+    slug = row["slug"]
+    company = row.get("company") or {}
+    status = "scrutiny" if company.get("is_under_scrutiny") else "open"
+    if company.get("is_application_enabled") is False:
+        status = "closed"
+    amount = row.get("stipend")
+    if amount in (None, ""):
+        amount = row.get("fee")
+    return {
+        "id": slug,
+        "title": (row.get("title") or slug)[:140],
+        "company": (company.get("name") or "")[:100],
+        "type": row["type"],
+        "status": status,
+        "location": ((row.get("city") or {}).get("name") or "").strip(),
+        "mode": row.get("work_mode") or "",
+        "duration": str(row.get("duration") or ""),
+        "stipend_or_fee": "" if amount in (None, "") else f"Rs {amount}",
+        "deadline": row.get("deadline") or "",
+        "total_positions": row.get("total_positions"),
+        "url": f"{DEFAULT_LIST_URL}/{quote(slug, safe='+%')}",
+        "raw_snippet": (row.get("description") or "")[:500],
+        "listing_id": row["id"],
+        **{key: row[key] for key in ("category", "categories", "skills") if row.get(key)},
+    }
+
+
+def fetch_all_listings(session: requests.Session) -> Dict[str, dict]:
+    """Only a complete API snapshot can be compared to the previous scan."""
+    items = {}
+    for kind in ("Free", "Stipend"):
+        page = 1
+        total = None
+        before = len(items)
+        while True:
+            response = session.get(
+                API_URL, params={"internship_type": kind, "page": page},
+                headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"},
+                timeout=REQUEST_TIMEOUT,
+            )
+            response.raise_for_status()
+            data = response.json()
+            meta = data["meta"]["pagination"]
+            if total is None:
+                total = meta["total"]
+            if (data.get("success") is False or not data["data"] or meta["current_page"] != page
+                    or meta["total"] != total or meta["has_more"] != (page < meta["last_page"])):
+                raise ValueError(f"Incomplete or shifting {kind} feed on page {page}")
+            for row in data["data"]:
+                if row["type"] != kind or not row["slug"] or row["slug"] in items:
+                    raise ValueError(f"Invalid or repeated listing on {kind} page {page}")
+                items[row["slug"]] = normalize(row)
+            if not meta["has_more"]:
+                break
+            page += 1
+        if len(items) - before != total:
+            raise ValueError(f"Incomplete {kind} feed, expected {total} listings")
+        log.info("%s: %d listings on %d pages", kind, total, page)
+    return items
+
+
+def past_deadline(item: dict) -> bool:
+    deadline = item.get("deadline", "")
+    return bool(deadline and deadline[:10] < datetime.now(IST).date().isoformat())
 
 
 def changed_fields(prev: dict, item: dict) -> List[str]:
-    fields = []
-    for key, label in (("title", "title"), ("location", "location"), ("mode", "mode"), ("duration", "duration"), ("deadline", "deadline"), ("stipend_or_fee", "stipend/fee"), ("type", "type")):
-        if (prev.get(key) or "") != (item.get(key) or ""):
-            fields.append(label)
-    return fields
+    labels = {
+        "title": "title", "company": "company", "location": "location", "mode": "mode",
+        "duration": "duration", "deadline": "deadline", "stipend_or_fee": "stipend/fee",
+        "type": "type", "total_positions": "vacancies", "raw_snippet": "description",
+        "category": "category", "categories": "categories", "skills": "skills",
+    }
+    return [label for key, label in labels.items() if prev.get(key) != item.get(key)]
 
 
-def format_alert(item: dict, reason: str) -> tuple[str, str]:
-    tag = escape_html(item.get("type", "Unknown"))
-    raw_title = item.get("title", "Untitled Role")
-    title = escape_html(raw_title)
-    company = escape_html(item.get("company") or "Unknown Company")
-    location = escape_html(item.get("location") or "Not specified")
-    mode = escape_html(item.get("mode") or "Not specified")
-    duration = escape_html(item.get("duration") or "N/A")
-    deadline = escape_html(item.get("deadline") or "N/A")
-    amount = escape_html(item.get("stipend_or_fee") or "None")
-    url = item.get("url", DEFAULT_LIST_URL)
+def alert_reason(prev: Optional[dict], item: dict, cutoff: str) -> str:
+    if not matches_filters(item):
+        return ""
+    if prev is None or not matches_filters(prev):
+        return "New"
+    if "listing_id" in prev and prev["listing_id"] != item["listing_id"]:
+        return "Reposted"
+    changes = changed_fields(prev, item)
+    if prev.get("status") != item["status"]:
+        changes.insert(0, "status")
+    if changes:
+        return f"Updated ({', '.join(changes)})"
+    # Only legacy records have no API id. Migrating after delivery prevents replay.
+    if ("listing_id" not in prev and CATCH_UP_DAYS > 0 and (prev.get("retry_alert") or prev.get("first_seen", "") >= cutoff)
+            and not prev.get("total_positions") and item["status"] != "closed" and not past_deadline(item)):
+        return "Catch-up"
+    return ""
 
-    subject = f"[VTU Internyet] {reason}: {raw_title} ({item.get('type', 'Unknown')})"
-    body = (
-        f"<b>{escape_html(reason)}</b>\n"
-        f"<b>{title}</b>\n"
-        f"Company: {company}\n"
-        f"Type: <b>{tag}</b>"
-        + (f" ({amount})" if amount and amount != "None" else "")
-        + f"\nMode: {mode} | Location: {location}\n"
-        f"Duration: {duration} | Deadline: {deadline}\n"
-        f'<a href="{url}">Apply Now on VTU Internyet</a>'
+
+def format_alert(item: dict, reason: str) -> str:
+    labels = {3: "⭐ Bengaluru AI", 2: "Bengaluru", 1: "AI", 0: ""}
+    status = {"scrutiny": "Under scrutiny", "closed": "Closed", "open": "Listed"}[item["status"]]
+    if past_deadline(item):
+        status += " · Deadline passed"
+    heading = " · ".join(filter(None, [labels[priority(item)], reason, status]))
+    details = [item["type"], item["stipend_or_fee"], item["location"], item["mode"]]
+    if item["total_positions"] is not None:
+        details.append(f'{item["total_positions"]} positions')
+    if item["duration"]:
+        details.append("Duration " + item["duration"])
+    details.append("Due " + (item["deadline"] or "unspecified"))
+    return (
+        f'<b>{escape(heading)}</b>\n'
+        f'<a href="{escape(item["url"])}">{escape(item["title"])}</a>'
+        f' · {escape(item["company"])}\n'
+        + escape(" · ".join(filter(None, details)))
     )
-    return subject, body
 
 
-def run_check(session: requests.Session, notify_initial: bool = False) -> None:
-    state = load_state()
-    first_run = len(state) == 0
+def batches(alerts):
+    batch = []
+    size = 0
+    for item, reason in sorted(alerts, key=lambda pair: priority(pair[0]), reverse=True):
+        body = format_alert(item, reason)
+        units = len(body.encode("utf-16-le")) // 2 + 2
+        if batch and size + units > 3900:
+            yield batch
+            batch, size = [], 0
+        batch.append((item, body))
+        size += units
+    if batch:
+        yield batch
 
+
+def run_check(session: requests.Session, notify_initial: bool = False) -> bool:
+    previous = load_state()
+    state = previous.copy()
     current = fetch_all_listings(session)
     if not current:
-        log.warning("Fetched 0 listings; keeping previous state untouched.")
-        return
-
-    alerts: List[tuple[str, str]] = []
-    for item_id, item in current.items():
-        prev = state.get(item_id)
-
-        if first_run:
-            item.setdefault("first_seen", now_iso())
-            state[item_id] = item
-            continue
-
+        raise ValueError("Empty VTU snapshot")
+    now = datetime.now(timezone.utc)
+    stamp = "%Y-%m-%dT%H:%M:%SZ"
+    cutoff = (now - timedelta(days=CATCH_UP_DAYS)).strftime(stamp)
+    first_run = not state
+    alerts = []
+    for key, item in current.items():
+        prev = state.get(key)
         if prev is None:
-            item["first_seen"] = now_iso()
-            if matches_filters(item):
-                alerts.append(format_alert(item, f"NEW INTERNSHIP ({item['status'].upper()})"))
-            state[item_id] = item
-            continue
-
-        # Carry first_seen forward
-        if prev.get("first_seen"):
+            item["first_seen"] = now.strftime(stamp)
+        elif prev.get("first_seen"):
             item["first_seen"] = prev["first_seen"]
-
-        was_match = matches_filters(prev)
-        now_match = matches_filters(item)
-        prev_status = prev.get("status", "unknown")
-        curr_status = item["status"]
-
-        if now_match:
-            if prev_status != curr_status:
-                if prev_status in ("scrutiny", "closed", "unknown") and curr_status == "open":
-                    alerts.append(format_alert(item, "NOW OPEN (WAS UNDER SCRUTINY / CLOSED)"))
-                elif curr_status == "scrutiny":
-                    alerts.append(format_alert(item, "NOW UNDER SCRUTINY"))
-                elif curr_status == "closed":
-                    alerts.append(format_alert(item, "CLOSED / NOT AVAILABLE"))
-                else:
-                    alerts.append(format_alert(item, f"STATUS: {prev_status} -> {curr_status}"))
-            if was_match:
-                changed = changed_fields(prev, item)
-                if changed:
-                    alerts.append(format_alert(item, f"UPDATED ({', '.join(changed)})"))
-
-        state[item_id] = item
-
-    # Items that vanished from the API list -> treat as closed
-    for item_id, prev in list(state.items()):
-        if item_id in current:
-            continue
-        if prev.get("status") in ("open", "scrutiny") and matches_filters(prev):
-            closed = dict(prev)
-            closed["status"] = "closed"
-            alerts.append(format_alert(closed, "REMOVED / CLOSED"))
-            state[item_id] = closed
-
-    save_state(state)
-
-    if first_run:
-        open_matches = sum(1 for v in current.values() if matches_filters(v) and v["status"] == "open")
-        scrutiny_matches = sum(1 for v in current.values() if matches_filters(v) and v["status"] == "scrutiny")
-        msg = (
-            f"<b>VTU Internyet Watcher Started</b>\n"
-            f"Tracking {len(current)} listings ({open_matches} matching open, "
-            f"{scrutiny_matches} under scrutiny).\n"
-            f"Filters: types={', '.join(sorted(ALLOWED_TYPES)) or 'all'} | "
-            f"places=Bengaluru onsite/hybrid + Remote | vacancy_required={VACANCY_REQUIRED}"
-        )
-        log.info(strip_html(msg))
-        if notify_initial:
-            send_notifications("[VTU Internyet] Watcher Started", msg)
-        return
-
-    if alerts:
-        if len(alerts) > 20:
-            log.warning("Too many alerts (%d); sending summary instead.", len(alerts))
-            lines = [f"<b>{len(alerts)} internships changed</b>"]
-            for subject, body in alerts[:15]:
-                lines.append("• " + subject.removeprefix("[VTU Internyet] ").replace("<", "&lt;").replace(">", "&gt;"))
-            if len(alerts) > 15:
-                lines.append(f"... and {len(alerts) - 15} more")
-            send_notifications("[VTU Internyet] Batch update", "\n".join(lines))
+        reason = "" if first_run else alert_reason(prev, item, cutoff)
+        if reason:
+            alerts.append((item, reason))
+            if reason == "Catch-up":
+                state[key] = dict(prev, retry_alert=True)
         else:
-            log.info("Sending %d alert(s)...", len(alerts))
-            for subject, body in alerts:
-                send_notifications(subject, body)
-                time.sleep(0.5)
-    else:
-        log.info("No new matching internships or updates.")
+            state[key] = item
+
+    for key, prev in list(state.items()):
+        if key in current or prev.get("status") == "closed":
+            continue
+        # Old snapshots include stale entries that never passed the vacancy filter.
+        if "listing_id" not in prev or not matches_filters(prev):
+            state[key] = dict(prev, status="closed")
+        elif prev.get("missing"):
+            alerts.append((dict(prev, status="closed"), "Removed from feed"))
+        else:
+            state[key] = dict(prev, missing=True)
+
+    log.info("Scan complete: %d listings, %d alerts, %d Bengaluru AI matches among alerts",
+             len(current), len(alerts), sum(priority(item) == 3 for item, _ in alerts))
+    if first_run and notify_initial:
+        if not send_notifications("VTU watcher started", f"VTU watcher started · Tracking {len(current)} listings"):
+            return False
+
+    # Failed and unattempted batches keep their previous records for the next poll.
+    for index, batch in enumerate(batches(alerts)):
+        if index:
+            time.sleep(1.2)
+        message = "\n\n".join(body for _, body in batch)
+        if not send_notifications(f"VTU internships · {len(batch)} alerts", message):
+            log.error("Delivery failed. Remaining listings will be retried next scan.")
+            save_state(state)
+            return False
+        for item, _ in batch:
+            state[item["id"]] = item
+        save_state(state)
+    if not alerts and (first_run or state != previous):
+        save_state(state)
+    return True
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -707,18 +393,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0 if (tg_ok or em_ok) else 1
 
     session = requests.Session()
-    if args.once:
-        run_check(session, notify_initial=True)
-        return 0
-
-    log.info("Starting continuous watcher (every %ds)...", CHECK_INTERVAL_SECONDS)
-    run_check(session, notify_initial=True)
+    session.mount(API_URL, HTTPAdapter(max_retries=Retry(
+        total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504),
+    )))
     while True:
-        time.sleep(CHECK_INTERVAL_SECONDS)
         try:
-            run_check(session, notify_initial=False)
-        except Exception as exc:
-            log.exception("Unexpected error during check: %s", exc)
+            ok = run_check(session, notify_initial=True)
+        except Exception:
+            log.exception("Scan failed")
+            ok = False
+        if args.once:
+            return 0 if ok else 1
+        time.sleep(CHECK_INTERVAL_SECONDS)
 
 
 if __name__ == "__main__":

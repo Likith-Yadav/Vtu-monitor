@@ -9,7 +9,8 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime
+from watcher import IST, is_ai, is_bengaluru, past_deadline
 from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import quote
@@ -47,12 +48,7 @@ TOGGLES = {
     "vac": "Vacancy",
     "today": "Today",
 }
-DEFAULT_TOGGLES = ("free",)
-AI_WORDS = (
-    "artificial intelligence", "machine learning", "deep learning", "data science",
-    "gen ai", "genai", " ai ", "ai/", "/ai", " ai-", "-ai", "ai,", ",ai",
-    "ml", "llm", "nlp", "computer vision", "agentic", "chatbot",
-)
+DEFAULT_TOGGLES = ("free", "stipend")
 
 
 def allowed_chats() -> set:
@@ -65,11 +61,11 @@ def api_post(method: str, payload: dict, files=None) -> Optional[dict]:
         r = requests.post(url, json=payload, timeout=20)
         data = r.json()
         if not data.get("ok"):
-            log.error("Telegram %s error: %s", method, data)
+            log.error("Telegram %s error: %s", method, data.get("error_code"))
             return None
         return data
     except Exception as exc:
-        log.error("Telegram %s failed: %s", method, exc)
+        log.error("Telegram %s failed: %s", method, type(exc).__name__)
         return None
 
 
@@ -91,8 +87,8 @@ def load_seen() -> Dict[str, dict]:
         return {}
 
 
-def today_utc() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+def today_ist() -> str:
+    return datetime.now(IST).strftime("%Y-%m-%d")
 
 
 def api_get(params: dict) -> dict:
@@ -101,23 +97,16 @@ def api_get(params: dict) -> dict:
     return r.json()
 
 
-def is_ai(item: dict) -> bool:
-    hay = " ".join([
-        item.get("title") or "", item.get("description") or "",
-        " ".join(str(s) for s in (item.get("skills") or [])),
-    ]).lower()
-    hay = " " + re.sub(r"\s+", " ", hay) + " "
-    return any(w in hay for w in AI_WORDS)
-
-
 def matches_local(item: dict, toggles: set, seen: Dict[str, dict]) -> bool:
+    if "blr" in toggles and not is_bengaluru(item):
+        return False
     if "ai" in toggles and not is_ai(item):
         return False
     if "vac" in toggles and not item.get("total_positions"):
         return False
     if "today" in toggles:
         rec = seen.get(item.get("slug") or "") or {}
-        if not (rec.get("first_seen") or "").startswith(today_utc()):
+        if not rec.get("first_seen") or datetime.fromisoformat(rec["first_seen"]).astimezone(IST).date().isoformat() != today_ist():
             return False
     return True
 
@@ -131,6 +120,21 @@ def fetch_matches(toggles: set, max_items: int) -> List[dict]:
     city_ids = [224, 1] if "blr" in toggles else [None]
 
     seen = load_seen()
+    # Use the complete snapshot so Free results never crowd out Stipend.
+    if any("listing_id" in item for item in seen.values()):
+        matches = []
+        for rec in seen.values():
+            if ("listing_id" not in rec or rec.get("missing") or rec["status"] == "closed"
+                    or rec["type"] not in types or (modes and rec["mode"] not in modes)
+                    or past_deadline(rec)):
+                continue
+            item = dict(rec, slug=rec["id"], city={"name": rec["location"]}, work_mode=rec["mode"],
+                        company={"name": rec["company"], "is_under_scrutiny": rec["status"] == "scrutiny"})
+            if matches_local(item, toggles, seen):
+                matches.append(item)
+        matches.sort(key=lambda row: row["listing_id"], reverse=True)
+        return matches[:max_items]
+
     out: List[dict] = []
     for itype in types:
         for mode in (modes or [None]):
@@ -145,7 +149,7 @@ def fetch_matches(toggles: set, max_items: int) -> List[dict]:
                     try:
                         data = api_get(params)
                     except Exception as exc:
-                        log.error("API fetch failed: %s", exc)
+                        log.error("API fetch failed: %s", type(exc).__name__)
                         return out
                     rows = data.get("data", [])
                     for it in rows:
@@ -186,7 +190,9 @@ def item_lines(items: List[dict]) -> tuple[str, list]:
         mode = it.get("work_mode") or "-"
         typ = it.get("type") or "-"
         pay = ""
-        if it.get("stipend"):
+        if it.get("stipend_or_fee"):
+            pay = " | " + escape(it["stipend_or_fee"])
+        elif it.get("stipend"):
             pay = f" | Stipend: Rs {it['stipend']}"
         elif it.get("fee"):
             pay = f" | Fee: Rs {it['fee']}"
@@ -200,7 +206,7 @@ def item_lines(items: List[dict]) -> tuple[str, list]:
             f"{escape(comp)} | {escape(typ)} | {escape(city)} | {escape(mode)}{pay}{vac_txt}\n"
             f"Deadline: {escape(dl)}"
         )
-        buttons.append([{"text": f"Apply: {title[:40]}", "url": f"{SITE_BASE}/internships/{quote(slug, safe="+")}"}])
+        buttons.append([{"text": f"Apply: {title[:40]}", "url": f"{SITE_BASE}/internships/{quote(slug, safe='+%')}"}])
     return ("\n\n".join(lines) if lines else "No listings found for this filter."), buttons
 
 
@@ -290,6 +296,9 @@ def handle_update(upd: dict) -> None:
     text = (msg.get("text") or "").strip().lower()
     if text.startswith("/start") or text.startswith("/latest"):
         render(chat_id, 1)
+    elif text.startswith("/priority"):
+        CHAT_TOGGLES[chat_id] = {"free", "stipend", "ai", "blr"}
+        render(chat_id, 1)
     elif text.startswith("/ai"):
         CHAT_TOGGLES[str(chat_id)] = {"free", "stipend", "ai"}
         render(chat_id, 1)
@@ -306,8 +315,8 @@ def poll(once: bool = False) -> None:
     try:
         requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/deleteWebhook", timeout=15)
     except Exception as exc:
-        log.warning("deleteWebhook failed: %s", exc)
-    log.info("Bot polling started (offset=%s). Allowed chats: %s", offset, allowed_chats())
+        log.warning("deleteWebhook failed: %s", type(exc).__name__)
+    log.info("Bot polling started for %d chat(s)", len(allowed_chats()))
     while True:
         try:
             r = requests.get(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates",
@@ -320,9 +329,9 @@ def poll(once: bool = False) -> None:
                     try:
                         handle_update(upd)
                     except Exception as exc:
-                        log.exception("Update handling failed: %s", exc)
+                        log.exception("Update handling failed: %s", type(exc).__name__)
         except Exception as exc:
-            log.error("Poll error: %s", exc)
+            log.error("Poll error: %s", type(exc).__name__)
             time.sleep(5)
         if once:
             return

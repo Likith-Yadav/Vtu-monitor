@@ -1,0 +1,5 @@
+.env
+__pycache__/
+bot_offset.json
+seen.tmp
+data/
