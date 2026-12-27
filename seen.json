@@ -7512,7 +7512,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1212-we-offer-projects-based-on-specializations-like-microbiology-molecular-biology-biochemistry-phytochemistry-pharmacology-protein-chemistry-nanotechnology-and-animal-cell-culture-based-studies",
     "raw_snippet": "We provide training certificate, experience certificate and recommendation letters to higher studies aspirants. Customized and publication oriented research will be provided for every batch of students.",
-    "listing_id": 4929
+    "listing_id": 4929,
+    "missing": true
   },
   "3066-ai-model-development-and-annotation-intern": {
     "id": "3066-ai-model-development-and-annotation-intern",
