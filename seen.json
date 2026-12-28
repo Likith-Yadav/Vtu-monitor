@@ -729,7 +729,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6824-robotics-engineer-intern",
     "raw_snippet": "Hands-on internship opportunity in robotics involving robot design, development, hardware integration, embedded systems, and testing.",
-    "listing_id": 20336
+    "listing_id": 20336,
+    "missing": true
   },
   "12923-mechanical-engineering-traninee": {
     "id": "12923-mechanical-engineering-traninee",
@@ -1609,7 +1610,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6824-mechanical-engineer-intern",
     "raw_snippet": "Design, prototype, manufacture, assemble, test, document, and support robotic systems, including vendor coordination, component sourcing, and client troubleshooting.",
-    "listing_id": 17543
+    "listing_id": 17543,
+    "missing": true
   },
   "6824-electronics-engineer-intern": {
     "id": "6824-electronics-engineer-intern",
@@ -1625,7 +1627,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6824-electronics-engineer-intern",
     "raw_snippet": "Designs, develops, tests, and supports embedded, electronic, and robotic systems, including PCB design, programming, troubleshooting, documentation, and client technical support.",
-    "listing_id": 17542
+    "listing_id": 17542,
+    "missing": true
   },
   "388-ai-engineer-with-full-stack": {
     "id": "388-ai-engineer-with-full-stack",
@@ -1849,7 +1852,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6824-computer-vision-intern",
     "raw_snippet": "Software programming for robots",
-    "listing_id": 14236
+    "listing_id": 14236,
+    "missing": true
   },
   "10072-web-design-application-development": {
     "id": "10072-web-design-application-development",
@@ -18631,7 +18635,7 @@
     "mode": "Hybrid",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/684-machine-learning-with-python",
     "raw_snippet": "Machine learning with Python is basically teaching a computer to spot patterns and make decisions from data, instead of writing a gazillion if-else rules by hand. Python makes this way less painful because it has libraries like scikit-learn...",
@@ -18647,7 +18651,7 @@
     "mode": "Hybrid",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/684-data-science-with-python",
     "raw_snippet": "A Data Science with Python internship at EduPhoenix Solutions offers a hands-on deep dive into real-world analytics — from cleaning and visualizing data to building predictive models using Python, Pandas, and Scikit-learn. Interns get to wo...",
