@@ -2421,7 +2421,7 @@
     "mode": "Hybrid",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/399-enterprise-fullstack-development-internship-mern",
     "raw_snippet": "Join our hands-on 4-month internship program and build real-world enterprise applications using the MERN stack (MongoDB, Express.js, React, Node.js).",
@@ -11011,7 +11011,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12392-technical-analyst",
     "raw_snippet": "Analyze technical systems and data, support the team with reports and insights, and gain hands-on experience in a real tech environment.",
-    "listing_id": 20825
+    "listing_id": 20825,
+    "missing": true
   },
   "12392-software-development": {
     "id": "12392-software-development",
@@ -11027,7 +11028,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12392-software-development",
     "raw_snippet": "Work on real software projects, build features, and learn industry practices while being mentored by experienced developers.",
-    "listing_id": 20818
+    "listing_id": 20818,
+    "missing": true
   },
   "12008-web-development-intern": {
     "id": "12008-web-development-intern",
