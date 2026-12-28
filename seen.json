@@ -1288,7 +1288,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12513-software-development",
     "raw_snippet": "Interns will gain practical experience in software development by working on real-time IT projects, including web applications and ERP solutions. They will be involved in development, debugging, testing, and basic implementation activities...",
-    "listing_id": 18662
+    "listing_id": 18662,
+    "missing": true
   },
   "370-fde-+-ai-integrated-java-full-stack-development": {
     "id": "370-fde-+-ai-integrated-java-full-stack-development",
