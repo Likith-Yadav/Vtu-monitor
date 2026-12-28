@@ -3204,7 +3204,7 @@
     "mode": "Hybrid",
     "duration": "4 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/809-pythonfull-stack",
     "raw_snippet": "Gain practical industry knowledge through our Python Full Stack Internship at Cloud Institution. Work on real-time projects, develop web applications, strengthen your programming skills, and gain hands-on experience with professional develo...",
@@ -19756,7 +19756,8 @@
     "url": "https://vtu.internyet.in/internships/993-iot-embedded-systems-engineer-intern",
     "raw_snippet": "Build connected devices - sensors, firmware and cloud dashboards.",
     "listing_id": 19755,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "993-qa-automation-engineer-intern-sdet": {
     "id": "993-qa-automation-engineer-intern-sdet",
@@ -20999,7 +21000,7 @@
     "title": "PythonFullStackDeveloperwithAI",
     "company": "Acaders Eduversity Private Limited",
     "type": "Free",
-    "status": "open",
+    "status": "closed",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "4",
