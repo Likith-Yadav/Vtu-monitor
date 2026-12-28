@@ -13950,7 +13950,8 @@
     "total_positions": 50,
     "url": "https://vtu.internyet.in/internships/1450-mern-stack-developer-intern",
     "raw_snippet": "Work on real projects and internal products using mongo, express, react, and node.",
-    "listing_id": 4520
+    "listing_id": 4520,
+    "missing": true
   },
   "1133-software-engineer": {
     "id": "1133-software-engineer",
