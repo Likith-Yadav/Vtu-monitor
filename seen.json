@@ -9941,7 +9941,8 @@
     "total_positions": 50,
     "url": "https://vtu.internyet.in/internships/216-data-analyst-inter",
     "raw_snippet": "Gain hands-on experience in data analytics by working on real-world datasets, data visualization, and business insights using Python, SQL, and Power BI at Dscape.ai Private Limited.",
-    "listing_id": 2245
+    "listing_id": 2245,
+    "missing": true
   },
   "220-machine-learning-intership": {
     "id": "220-machine-learning-intership",
@@ -10754,7 +10755,8 @@
     "total_positions": 50,
     "url": "https://vtu.internyet.in/internships/216-agentic-ai-developer",
     "raw_snippet": "We are inviting applications for the role of Agentic AI Developer Intern. This internship offers a unique opportunity to work on next-generation AI applications focusing on agent-based systems, AI automation, and LLM-powered solutions. You...",
-    "listing_id": 703
+    "listing_id": 703,
+    "missing": true
   },
   "216-full-stack-development": {
     "id": "216-full-stack-development",
@@ -10770,7 +10772,8 @@
     "total_positions": 50,
     "url": "https://vtu.internyet.in/internships/216-full-stack-development",
     "raw_snippet": "Full Stack Development (MERN Stack) We are looking for passionate and enthusiastic Full Stack Development Interns (MERN Stack) who are eager to build practical skills through real-time projects and professional guidance. As an intern, you w...",
-    "listing_id": 702
+    "listing_id": 702,
+    "missing": true
   },
   "211-software-engineer": {
     "id": "211-software-engineer",
@@ -12115,7 +12118,7 @@
     "title": "Embedded Product Development",
     "company": "Uilatech LLP",
     "type": "Stipend",
-    "status": "open",
+    "status": "closed",
     "location": "Belagavi",
     "mode": "Onsite",
     "duration": "7",
@@ -21041,7 +21044,7 @@
     "mode": "Hybrid",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/312-full-stack-developer",
     "raw_snippet": "Dive into full-stack development! Build dynamic web apps using modern frameworks like React, Node.js, and databases. Gain hands-on experience in frontend, backend, and API integration while collaborating with a talented team to create impac...",
@@ -21640,7 +21643,7 @@
     "mode": "Onsite",
     "duration": "3",
     "stipend_or_fee": "Rs 18000.00",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/312-business-development-associate",
     "raw_snippet": "A Business Development Associate supports company growth by identifying new opportunities, engaging with clients, and assisting in sales and partnership activities",
@@ -22104,7 +22107,8 @@
     "url": "https://vtu.internyet.in/internships/216-software-development-intern",
     "raw_snippet": "Full Stack Development (MERN Stack) We are looking for passionate and enthusiastic Full Stack Development Interns (MERN Stack) who are eager to build practical skills through real-time projects and professional guidance. As an intern, you w...",
     "listing_id": 5751,
-    "first_seen": "2026-12-27T12:54:15Z"
+    "first_seen": "2026-12-27T12:54:15Z",
+    "missing": true
   },
   "3349-smart-innovation-in-ai-drones-robotics-professional-program": {
     "id": "3349-smart-innovation-in-ai-drones-robotics-professional-program",
