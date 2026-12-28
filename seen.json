@@ -173,7 +173,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/13425-full-stcak-web-development",
     "raw_snippet": "Full Stack Web Development (FSWD) Internship at SEOAK Gain hands-on experience in Full Stack Web Development through practical training, real-time projects, and industry-oriented mentorship. Learn frontend and backend technologies, build 8+...",
-    "listing_id": 21888
+    "listing_id": 21888,
+    "missing": true
   },
   "13402-cyber-security-intern": {
     "id": "13402-cyber-security-intern",
@@ -189,7 +190,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/13402-cyber-security-intern",
     "raw_snippet": "An Artificial Intelligence Internship focused on exploring, developing, and implementing intelligent solutions using AI and Machine Learning technologies. Gain hands-on experience in model development, data analysis, LLMs, prompt engineerin...",
-    "listing_id": 21558
+    "listing_id": 21558,
+    "missing": true
   },
   "13402-full-stack-developer": {
     "id": "13402-full-stack-developer",
@@ -220,7 +222,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12717-ai-engineer-intern",
     "raw_snippet": "Work on real-world AI/ML projects involving Machine Learning, Deep Learning, Generative AI and intelligent automation.",
-    "listing_id": 21515
+    "listing_id": 21515,
+    "missing": true
   },
   "13398-devops-trainee": {
     "id": "13398-devops-trainee",
@@ -1097,7 +1100,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12643-innovation-devops-engineer-intern",
     "raw_snippet": "Idea to Product",
-    "listing_id": 19188
+    "listing_id": 19188,
+    "missing": true
   },
   "12007-stringstack-forward-deployed-ai-assisted-software-engineer-8th-sem-hybrid-free-csr-irp": {
     "id": "12007-stringstack-forward-deployed-ai-assisted-software-engineer-8th-sem-hybrid-free-csr-irp",
@@ -1129,7 +1133,8 @@
     "total_positions": 50,
     "url": "https://vtu.internyet.in/internships/12141-igenuine-learning-+-stringstack-free-virtual-internship-program-for-ece-eee-and-mechanical-engineering-allied",
     "raw_snippet": "Prepare for a career with iGenuine Learning’s industry-aligned virtual training programme in Embedded Systems / IoT / Industrial Robotics. Designed for students of ECE, EEE, Mechanical Engineering and allied disciplines, the programme conne...",
-    "listing_id": 19107
+    "listing_id": 19107,
+    "missing": true
   },
   "12637-software-development-intern": {
     "id": "12637-software-development-intern",
@@ -1145,7 +1150,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12637-software-development-intern",
     "raw_snippet": "Join Zwifty Private Limited to work on software products, web and mobile applications, backend APIs, database integrations, and cloud-based solutions. Contribute to ongoing product development initiatives including VenueEase, Ziva AI, and O...",
-    "listing_id": 19099
+    "listing_id": 19099,
+    "missing": true
   },
   "12566-mcu-fpga-co-design-and-wireless-embedded-systems-1": {
     "id": "12566-mcu-fpga-co-design-and-wireless-embedded-systems-1",
@@ -1273,7 +1279,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12007-stringstack-forward-deployed-ai-assisted-software-engineer-8th-sem-online-free-csr-irp",
     "raw_snippet": "A 3 months structured internship program focusing on Software Development (Python, SQL, DSA, and project-based application development) with professional communication coaching and industry-relevant projects.",
-    "listing_id": 18735
+    "listing_id": 18735,
+    "missing": true
   },
   "12513-software-development": {
     "id": "12513-software-development",
@@ -1546,7 +1553,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12429-product-designer-intern-enclosures-aesthetics",
     "raw_snippet": "Worked on designing and developing product enclosures with a focus on aesthetics, functionality, manufacturability, and component integration using CAD tools.",
-    "listing_id": 18282
+    "listing_id": 18282,
+    "missing": true
   },
   "1373-javafullstack": {
     "id": "1373-javafullstack",
@@ -1676,7 +1684,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1442-intern-ui-ux",
     "raw_snippet": "This remote internship is offered to the students to prove their credibility and get exposure to real-time projects. The shortlisted interns will get a full time employment offer by the end of the internship.",
-    "listing_id": 15513
+    "listing_id": 15513,
+    "missing": true
   },
   "1442-intern-qa": {
     "id": "1442-intern-qa",
@@ -1692,7 +1701,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1442-intern-qa",
     "raw_snippet": "This remote internship is offered to the students to prove their credibility and get exposure to real-time projects. The shortlisted interns will get a full time employment offer by the end of the internship.",
-    "listing_id": 15501
+    "listing_id": 15501,
+    "missing": true
   },
   "1442-intern-python-ai": {
     "id": "1442-intern-python-ai",
@@ -1708,7 +1718,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1442-intern-python-ai",
     "raw_snippet": "This remote internship is offered to the students to prove their credibility and get exposure to real-time projects. The shortlisted interns will get a full time employment offer by the end of the internship.",
-    "listing_id": 15500
+    "listing_id": 15500,
+    "missing": true
   },
   "10706-python-full-stack-with-ai-industry-internship-program-koding-tree": {
     "id": "10706-python-full-stack-with-ai-industry-internship-program-koding-tree",
@@ -1820,7 +1831,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6760-ui-ux-design-internship",
     "raw_snippet": "Internship focused on user interface and user experience design for digital applications.",
-    "listing_id": 14473
+    "listing_id": 14473,
+    "missing": true
   },
   "6760-full-stack-development": {
     "id": "6760-full-stack-development",
@@ -1836,7 +1848,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6760-full-stack-development",
     "raw_snippet": "Internship focused on hands-on full stack web application development using modern technologies.",
-    "listing_id": 14472
+    "listing_id": 14472,
+    "missing": true
   },
   "6824-computer-vision-intern": {
     "id": "6824-computer-vision-intern",
@@ -2253,7 +2266,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/984-ai-ml-engineering-internship",
     "raw_snippet": "Develop AI and machine learning solutions for educational platform",
-    "listing_id": 3865
+    "listing_id": 3865,
+    "missing": true
   },
   "850-cloud-security-engineer": {
     "id": "850-cloud-security-engineer",
@@ -2684,7 +2698,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3935-software-developer",
     "raw_snippet": "Software Developer Intern, assisting in developing, testing, and maintaining software applications.",
-    "listing_id": 21107
+    "listing_id": 21107,
+    "missing": true
   },
   "1085-silico-intern-2027": {
     "id": "1085-silico-intern-2027",
@@ -3160,7 +3175,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1411-web-development",
     "raw_snippet": "An industry-oriented Web Development internship providing hands-on experience in frontend and backend development, responsive website design, database integration, modern web technologies, and real-world website development projects.",
-    "listing_id": 19693
+    "listing_id": 19693,
+    "missing": true
   },
   "1411-artificial-intelligence-machine-learning": {
     "id": "1411-artificial-intelligence-machine-learning",
@@ -3287,7 +3303,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1112-software-developer-intern",
     "raw_snippet": "The Software Developer Intern will contribute to the design, development, testing, and maintenance of software features for the ORBIT application. The intern will work closely with the project team to implement requirements, integrate appli...",
-    "listing_id": 19103
+    "listing_id": 19103,
+    "missing": true
   },
   "1020-autocad-with-autodesk-certified": {
     "id": "1020-autocad-with-autodesk-certified",
@@ -3701,7 +3718,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1411-java-full-stack-development",
     "raw_snippet": "An industry-oriented Java Full Stack Development internship providing hands-on experience in Core Java, Advanced Java, Spring Boot, frontend development, database management, REST APIs, and real-world full-stack application development.",
-    "listing_id": 16891
+    "listing_id": 16891,
+    "missing": true
   },
   "1030-trainee-engineer-1": {
     "id": "1030-trainee-engineer-1",
@@ -3783,7 +3801,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3935-full-stack-web-development",
     "raw_snippet": "Full Stack Web Development is the process of building dynamic, scalable, and interactive web applications by combining frontend and backend technologies. This course covers HTML, CSS, JavaScript, modern frameworks like React, backend with N...",
-    "listing_id": 15406
+    "listing_id": 15406,
+    "missing": true
   },
   "1447-civil-engineering-1": {
     "id": "1447-civil-engineering-1",
@@ -4114,7 +4133,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/57-cloud-computing-aws-cloud-practitioner",
     "raw_snippet": "The AWS Cloud Virtual Internship Program is a comprehensive, industry-aligned training initiative designed to prepare learners for entry-level to associate-level cloud operations and support roles.",
-    "listing_id": 13232
+    "listing_id": 13232,
+    "missing": true
   },
   "9697-intern-civil-engineering": {
     "id": "9697-intern-civil-engineering",
@@ -4178,7 +4198,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1307-ai-software-development-intern",
     "raw_snippet": "Join Chokmah Technologies, a leading software training and career development company in Bangalore. Gain hands-on experience in software development while working in a corporate environment that values integrity, quality, and commitment",
-    "listing_id": 13122
+    "listing_id": 13122,
+    "missing": true
   },
   "8535-space-tech-for-solving-solid-waste-management": {
     "id": "8535-space-tech-for-solving-solid-waste-management",
@@ -4226,7 +4247,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/9404-software-testing-qa-intern",
     "raw_snippet": "Gain hands-on experience in testing real travel booking applications, ensuring quality and reliability for hotel, flight, and package platforms.",
-    "listing_id": 12893
+    "listing_id": 12893,
+    "missing": true
   },
   "1241-cybersecurity-internship": {
     "id": "1241-cybersecurity-internship",
@@ -4292,7 +4314,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/9402-jr-developer",
     "raw_snippet": "Developer for Zoho and Custom Application Development",
-    "listing_id": 12784
+    "listing_id": 12784,
+    "missing": true
   },
   "9390-manufacturing-and-engineering-services": {
     "id": "9390-manufacturing-and-engineering-services",
@@ -4372,7 +4395,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/7747-campus-hr-coordinator",
     "raw_snippet": "Relationship Management, Event Coordination, Interview Scheduling,ATS Management, HR Administration, Data Reporting.",
-    "listing_id": 12597
+    "listing_id": 12597,
+    "missing": true
   },
   "9231-graduate-trainee-engineer": {
     "id": "9231-graduate-trainee-engineer",
@@ -4404,7 +4428,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/7204-cloud-infrastructure-engineer-intern",
     "raw_snippet": "Cloud Infrastructure Engineer",
-    "listing_id": 12544
+    "listing_id": 12544,
+    "missing": true
   },
   "1062-backend-intern": {
     "id": "1062-backend-intern",
@@ -4550,7 +4575,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/2953-ai-research-and-development-intern",
     "raw_snippet": "Design and test new AI-driven tools and automations that improve service delivery efficiency.",
-    "listing_id": 12099
+    "listing_id": 12099,
+    "missing": true
   },
   "8824-software-developer-intern": {
     "id": "8824-software-developer-intern",
@@ -4566,7 +4592,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/8824-software-developer-intern",
     "raw_snippet": "We are looking for passionate App & Web Development Interns to join our growing tech team! If you are eager to work on real-time projects, learn in a professional environment, and boost your career, this opportunity is for you!",
-    "listing_id": 12085
+    "listing_id": 12085,
+    "missing": true
   },
   "8821-full-stack-development": {
     "id": "8821-full-stack-development",
@@ -4774,7 +4801,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6764-wordpress-development",
     "raw_snippet": "The WordPress Development intenship involves designing and developing a dynamic, user-friendly website using WordPress for Kalam Volunteers Portal. The intern will be responsible for regularly updating and maintaining the website, managing...",
-    "listing_id": 11662
+    "listing_id": 11662,
+    "missing": true
   },
   "3843-civil-real-estate-junior-engineers": {
     "id": "3843-civil-real-estate-junior-engineers",
@@ -4870,7 +4898,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/8185-intern",
     "raw_snippet": "A data-focused internship involving analysis of production, quality, and operational data to support decision-making in a precision manufacturing environment.",
-    "listing_id": 11374
+    "listing_id": 11374,
+    "missing": true
   },
   "1216-intern-traine": {
     "id": "1216-intern-traine",
@@ -4902,7 +4931,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/62-next-js-supabase-internship",
     "raw_snippet": "We are seeking a motivated Next.js & Supabase Intern to assist in building and maintaining modern full-stack web applications. The intern will work with Next.js for frontend development and Supabase for backend services including authentica...",
-    "listing_id": 11122
+    "listing_id": 11122,
+    "missing": true
   },
   "7983-bcits-internship-program": {
     "id": "7983-bcits-internship-program",
@@ -4934,7 +4964,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/980-software-engineering-intern-full-stack",
     "raw_snippet": "**Full Stack Internship at ATSPL** lets you build and ship production-ready features for an AI-first EdTech SaaS used by real institutions. You’ll work across modern frontends and scalable backends—building dashboards, workflows, APIs, data...",
-    "listing_id": 11046
+    "listing_id": 11046,
+    "missing": true
   },
   "7825-ai-ml-intern": {
     "id": "7825-ai-ml-intern",
@@ -5154,7 +5185,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/7445-human-resources",
     "raw_snippet": "Human Resources Training & Internship Program (4 Months) A comprehensive 4-month HR program covering HR fundamentals to advanced practices, hands-on internship exposure, and placement guidance. Designed to prepare learners for real-world HR...",
-    "listing_id": 10472
+    "listing_id": 10472,
+    "missing": true
   },
   "7443-intern": {
     "id": "7443-intern",
@@ -5443,7 +5475,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/6397-use-ai-for-restaurant-review-analysis",
     "raw_snippet": "Develop AI model to summarize restaurnat reviews.",
-    "listing_id": 9481
+    "listing_id": 9481,
+    "missing": true
   },
   "6621-intrenship-mechanical": {
     "id": "6621-intrenship-mechanical",
@@ -5714,7 +5747,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/673-software-development-general",
     "raw_snippet": "Worked on developing and testing software features, debugging code, and supporting development tasks as part of a team.",
-    "listing_id": 8270
+    "listing_id": 8270,
+    "missing": true
   },
   "1273-snc-lift-irriagation-scheme": {
     "id": "1273-snc-lift-irriagation-scheme",
@@ -5875,7 +5909,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/537-generative-ai-for-music-visual-media-internship",
     "raw_snippet": "Generative AI for Music & Visual Media Internship",
-    "listing_id": 7701
+    "listing_id": 7701,
+    "missing": true
   },
   "1010-intern-full-stack-developer-react-node-js": {
     "id": "1010-intern-full-stack-developer-react-node-js",
@@ -6067,7 +6102,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-integration-intern",
     "raw_snippet": "Develop system integrations connecting applications and platforms.",
-    "listing_id": 7172
+    "listing_id": 7172,
+    "missing": true
   },
   "4927-ai-ml-intern": {
     "id": "4927-ai-ml-intern",
@@ -6083,7 +6119,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-ai-ml-intern",
     "raw_snippet": "Develop machine learning and AI models using real datasets.",
-    "listing_id": 7170
+    "listing_id": 7170,
+    "missing": true
   },
   "4927-ai-agentic-intern": {
     "id": "4927-ai-agentic-intern",
@@ -6099,7 +6136,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-ai-agentic-intern",
     "raw_snippet": "Build AI agents for automation and intelligent workflows.",
-    "listing_id": 7168
+    "listing_id": 7168,
+    "missing": true
   },
   "4927-cybersecurity-intern": {
     "id": "4927-cybersecurity-intern",
@@ -6115,7 +6153,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-cybersecurity-intern",
     "raw_snippet": "Support security analysis and vulnerability assessment.",
-    "listing_id": 7167
+    "listing_id": 7167,
+    "missing": true
   },
   "4927-cloud-intern": {
     "id": "4927-cloud-intern",
@@ -6131,7 +6170,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-cloud-intern",
     "raw_snippet": "Assist in cloud infrastructure setup and management.",
-    "listing_id": 7163
+    "listing_id": 7163,
+    "missing": true
   },
   "4927-data-analyst-intern": {
     "id": "4927-data-analyst-intern",
@@ -6147,7 +6187,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-data-analyst-intern",
     "raw_snippet": "Analyze data and create insights, dashboards, and reports.",
-    "listing_id": 7158
+    "listing_id": 7158,
+    "missing": true
   },
   "4927-backend-intern": {
     "id": "4927-backend-intern",
@@ -6163,7 +6204,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-backend-intern",
     "raw_snippet": "Develop secure, scalable server-side logic and APIs.",
-    "listing_id": 7156
+    "listing_id": 7156,
+    "missing": true
   },
   "4927-full-stack-intern": {
     "id": "4927-full-stack-intern",
@@ -6179,7 +6221,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4927-full-stack-intern",
     "raw_snippet": "Work on end-to-end web applications covering frontend, backend, databases, and APIs using modern technologies.",
-    "listing_id": 7153
+    "listing_id": 7153,
+    "missing": true
   },
   "4888-mechanical-intern": {
     "id": "4888-mechanical-intern",
@@ -6323,7 +6366,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4601-gtm-engineer-intern",
     "raw_snippet": "This internship offers hands on exposure to go to market engineering, where technical skills are applied directly to revenue generation. The intern will work on live B2B outbound systems involving data enrichment, automation, and campaign e...",
-    "listing_id": 6710
+    "listing_id": 6710,
+    "missing": true
   },
   "4596-software-engineering-intern": {
     "id": "4596-software-engineering-intern",
@@ -6451,7 +6495,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4445-content-creation-internship",
     "raw_snippet": "Work on live AI-powered products, building backend services and frontend interfaces using modern tech stacks. Collaborate with experienced engineers, gain hands-on startup experience, and contribute to real-world software solutions from day...",
-    "listing_id": 6465
+    "listing_id": 6465,
+    "missing": true
   },
   "4445-full-stack-development-intern-unpaid": {
     "id": "4445-full-stack-development-intern-unpaid",
@@ -6467,7 +6512,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/4445-full-stack-development-intern-unpaid",
     "raw_snippet": "Work on live AI-powered products, building backend services and frontend interfaces using modern tech stacks. Collaborate with experienced engineers, gain hands-on startup experience, and contribute to real-world software solutions from day...",
-    "listing_id": 6462
+    "listing_id": 6462,
+    "missing": true
   },
   "133-ai-intern": {
     "id": "133-ai-intern",
@@ -6853,7 +6899,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3781-startup-and-enterpreneurship",
     "raw_snippet": "Entrepreneurship involves identifying opportunities, taking risks, and creating innovative ventures to generate value and profit. Startups represent early-stage companies, often tech-driven, focused on rapid growth and solving market proble...",
-    "listing_id": 5708
+    "listing_id": 5708,
+    "missing": true
   },
   "2962-sde-intern": {
     "id": "2962-sde-intern",
@@ -6917,7 +6964,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3630-full-stack-web-developer",
     "raw_snippet": "A hands-on full stack web development internship focused on building real-world web applications using modern technologies such as React, Node.js, Express, and MongoDB.",
-    "listing_id": 5531
+    "listing_id": 5531,
+    "missing": true
   },
   "681-data-analyst": {
     "id": "681-data-analyst",
@@ -6980,7 +7028,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3618-ai-agent-development-intern",
     "raw_snippet": "Work on building AI-powered agents and automation tools using modern AI frameworks. This internship focuses on practical learning, experimentation, and real-world AI applications.",
-    "listing_id": 5515
+    "listing_id": 5515,
+    "missing": true
   },
   "3607-threejs-developerjavascript": {
     "id": "3607-threejs-developerjavascript",
@@ -7060,7 +7109,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3493-software-development-intern-saas-platform-slatesme",
     "raw_snippet": "Work on real SaaS features for Slates.me, a digital collaboration platform used by learners and teams. Gain hands-on experience with modern web technologies, real-time systems, and product development.",
-    "listing_id": 5388
+    "listing_id": 5388,
+    "missing": true
   },
   "3476-software-intern": {
     "id": "3476-software-intern",
@@ -7172,7 +7222,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3221-web-development",
     "raw_snippet": "During your internship at Aspire Media, you will receive hands-on training and exposure to the essential tools and technologies used in front-end web development",
-    "listing_id": 5267
+    "listing_id": 5267,
+    "missing": true
   },
   "3148-full-stack-developer": {
     "id": "3148-full-stack-developer",
@@ -7268,7 +7319,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3086-software-developer",
     "raw_snippet": "Create interactive learning journeys for students",
-    "listing_id": 5177
+    "listing_id": 5177,
+    "missing": true
   },
   "2899-internship": {
     "id": "2899-internship",
@@ -7396,7 +7448,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3163-software-development-internship",
     "raw_snippet": "Internships for MCA, BTech students who need to have a feel of real industry and solve problems using software and technology",
-    "listing_id": 5048
+    "listing_id": 5048,
+    "missing": true
   },
   "109-industrial-automation-robotics-internship": {
     "id": "109-industrial-automation-robotics-internship",
@@ -7476,7 +7529,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3111-iot-software-analyst",
     "raw_snippet": "in-depth exploration of IoT software design, development, and management specifically designed for solution architects. It covers full-stack software development, platform characteristics, continuous integration and delivery processes, and...",
-    "listing_id": 4980
+    "listing_id": 4980,
+    "missing": true
   },
   "3024-internship-for-computer-science-students": {
     "id": "3024-internship-for-computer-science-students",
@@ -7541,7 +7595,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3066-ai-model-development-and-annotation-intern",
     "raw_snippet": "End-to-End Life Cycle of AI Models (Computer Vision)",
-    "listing_id": 4914
+    "listing_id": 4914,
+    "missing": true
   },
   "675-ml-and-ai-engineer-onsite": {
     "id": "675-ml-and-ai-engineer-onsite",
@@ -7685,7 +7740,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/2966-web-development-cicd",
     "raw_snippet": "Join Hamsavata IoT LLP, an Agri-Tech startup revolutionizing hydroponics automation. As a Software Engineer Intern, you will work on building a customer-facing web platform, setting up CI/CD pipelines, and integrating IoT data for real-time...",
-    "listing_id": 4822
+    "listing_id": 4822,
+    "missing": true
   },
   "2966-iot-engineer-intern-hardware-automation": {
     "id": "2966-iot-engineer-intern-hardware-automation",
@@ -7701,7 +7757,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/2966-iot-engineer-intern-hardware-automation",
     "raw_snippet": "Join Hamsavata IoT LLP, an Agri-Tech startup revolutionizing hydroponics automation. As an IoT Engineer Intern, you will work on hardware prototyping, circuit design, Arduino programming, and LoRa-based communication systems to enable smart...",
-    "listing_id": 4821
+    "listing_id": 4821,
+    "missing": true
   },
   "211-business-analytics-marketing-research-intern": {
     "id": "211-business-analytics-marketing-research-intern",
@@ -7780,7 +7837,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/124-deep-learning-with-edge-ai-devices",
     "raw_snippet": "A practical internship focused on developing and deploying deep learning models on Edge AI devices. Students will learn model training, optimization, and real-time deployment using NVIDIA platforms like Jetson and Orion, gaining hands-on ex...",
-    "listing_id": 4779
+    "listing_id": 4779,
+    "missing": true
   },
   "2944-embedded-systems-intern": {
     "id": "2944-embedded-systems-intern",
@@ -7892,7 +7950,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/2815-web-development-intern-react-js-tailwind",
     "raw_snippet": "Work on real-world web projects using React.js, Tailwind CSS, and AI-assisted tools with hands-on mentorship at Hell Craft Tech™.",
-    "listing_id": 4750
+    "listing_id": 4750,
+    "missing": true
   },
   "2901-artificial-intelligence-intern": {
     "id": "2901-artificial-intelligence-intern",
@@ -7971,7 +8030,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/2808-ai-engineer",
     "raw_snippet": "Codevice Solution is a tech-driven company building intelligent and scalable AI solutions using LLMs, RAG, optimization, agentic AI, and A2A protocols to help businesses operate smarter and stay future-ready.",
-    "listing_id": 4632
+    "listing_id": 4632,
+    "missing": true
   },
   "2806-full-stack-developer": {
     "id": "2806-full-stack-developer",
@@ -8115,7 +8175,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1133-web-designer",
     "raw_snippet": "Web Designer Internship – Learn to Create Stunning Websites! Master HTML, CSS, JavaScript, Figma, UI/UX basics, and responsive design. Work on live client websites, learn modern design principles, and build a strong portfolio. Ideal for cre...",
-    "listing_id": 3860
+    "listing_id": 3860,
+    "missing": true
   },
   "1133-full-stack-with-ai": {
     "id": "1133-full-stack-with-ai",
@@ -8147,7 +8208,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1133-android-development",
     "raw_snippet": "Android Development Internship – Build Real Mobile Apps! Learn to develop powerful Android apps using Kotlin, Java, Android Studio, APIs, Firebase, and UI/UX fundamentals. Work on live client projects, get mentor guidance, and build a stron...",
-    "listing_id": 3857
+    "listing_id": 3857,
+    "missing": true
   },
   "1391-software-intern": {
     "id": "1391-software-intern",
@@ -8179,7 +8241,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1133-ui-ux",
     "raw_snippet": "This UI/UX Development Internship is designed to make you industry-ready by providing structured training + hands-on project experience.",
-    "listing_id": 3854
+    "listing_id": 3854,
+    "missing": true
   },
   "1473-cloud-engineer-intern": {
     "id": "1473-cloud-engineer-intern",
@@ -8307,7 +8370,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1238-software-engineering-intern",
     "raw_snippet": "A hands-on internship focused on software development using Java and Spring Boot, covering REST APIs, database operations, and real-world application workflows.",
-    "listing_id": 3726
+    "listing_id": 3726,
+    "missing": true
   },
   "1433-construction-management": {
     "id": "1433-construction-management",
@@ -8355,7 +8419,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1384-backend-developer-internship",
     "raw_snippet": "The Backend Developer Internship at WIF Mart gives students hands-on experience in building APIs, managing databases, and developing server-side logic using Node.js, Django, MySQL, PostgreSQL, and MongoDB. Interns work on real client projec...",
-    "listing_id": 3713
+    "listing_id": 3713,
+    "missing": true
   },
   "1384-front-end-developer-internship": {
     "id": "1384-front-end-developer-internship",
@@ -8371,7 +8436,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1384-front-end-developer-internship",
     "raw_snippet": "The Front-End Developer Internship at WIF Mart gives students hands-on experience in building real web interfaces using React, Next.js, Tailwind CSS, and modern UI practices. Interns work on live client projects and learn how professional f...",
-    "listing_id": 3712
+    "listing_id": 3712,
+    "missing": true
   },
   "1384-ui-ux-designer": {
     "id": "1384-ui-ux-designer",
@@ -8387,7 +8453,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1384-ui-ux-designer",
     "raw_snippet": "The UI/UX Design Internship at WIF Mart offers hands-on experience in designing modern web and mobile interfaces. Interns work on real client projects using Figma, create wireframes and prototypes, improve user flows, and collaborate with d...",
-    "listing_id": 3679
+    "listing_id": 3679,
+    "missing": true
   },
   "1290-marketing-business-development": {
     "id": "1290-marketing-business-development",
@@ -8625,7 +8692,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1409-business-development-executives-interns",
     "raw_snippet": "We are seeking motivated Business Development Interns to help promote our company and support client outreach. Responsibilities include cold calling, email marketing, lead generation, follow-ups, and building customer databases. Interns wil...",
-    "listing_id": 3588
+    "listing_id": 3588,
+    "missing": true
   },
   "167-ui-ux-designer-intern": {
     "id": "167-ui-ux-designer-intern",
@@ -8641,7 +8709,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/167-ui-ux-designer-intern",
     "raw_snippet": "Design intuitive and visually appealing user interfaces and experiences for real-world digital products using modern UI/UX principles and tools.",
-    "listing_id": 3587
+    "listing_id": 3587,
+    "missing": true
   },
   "167-artificial-intelligence-intern": {
     "id": "167-artificial-intelligence-intern",
@@ -8657,7 +8726,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/167-artificial-intelligence-intern",
     "raw_snippet": "Work on real-world AI & ML projects including model building, data pipelines, automation systems, and application development under expert mentorship.",
-    "listing_id": 3583
+    "listing_id": 3583,
+    "missing": true
   },
   "921-full-stack-developer": {
     "id": "921-full-stack-developer",
@@ -8798,7 +8868,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/962-gen-ai",
     "raw_snippet": "You will be learning more on Gen AI & LLM",
-    "listing_id": 3409
+    "listing_id": 3409,
+    "missing": true
   },
   "1190-internship-on-mechanical-jobs": {
     "id": "1190-internship-on-mechanical-jobs",
@@ -8893,7 +8964,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1295-full-stack-developer",
     "raw_snippet": "Full stack development using Nodejs, AWS, Rest API, SQL, GIT",
-    "listing_id": 3331
+    "listing_id": 3331,
+    "missing": true
   },
   "1287-cyber-security-intern": {
     "id": "1287-cyber-security-intern",
@@ -9005,7 +9077,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1296-drone-developeraiml-engineerweb-developer",
     "raw_snippet": "Drone Developer/AIML Engineer/Web Developer",
-    "listing_id": 3286
+    "listing_id": 3286,
+    "missing": true
   },
   "1290-web-developer": {
     "id": "1290-web-developer",
@@ -9069,7 +9142,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1278-full-stack-web-development-internship",
     "raw_snippet": "Hands-on full-stack internship covering HTML, CSS, JavaScript, React, Node.js, APIs, databases, and real-world projects with mentorship from industry and IIT-trained experts.",
-    "listing_id": 3258
+    "listing_id": 3258,
+    "missing": true
   },
   "1269-technical-services-and-mep-intern": {
     "id": "1269-technical-services-and-mep-intern",
@@ -9390,7 +9464,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/983-backend-developer-intern-python-flask-sql",
     "raw_snippet": "Build and scale the secure backend APIs that power the Shramic platform, handling data for millions of users, payments, and authentication.",
-    "listing_id": 2993
+    "listing_id": 2993,
+    "missing": true
   },
   "983-ai-ml-intern-llms-ocr-computer-vision": {
     "id": "983-ai-ml-intern-llms-ocr-computer-vision",
@@ -9406,7 +9481,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/983-ai-ml-intern-llms-ocr-computer-vision",
     "raw_snippet": "Build the \"magic\" of the Shramic platform. Use AI to automate document verification (OCR), build support chatbots, and integrate LLM-based utilities.",
-    "listing_id": 2990
+    "listing_id": 2990,
+    "missing": true
   },
   "983-devops-deployment-intern-ci-cd-cloud": {
     "id": "983-devops-deployment-intern-ci-cd-cloud",
@@ -9422,7 +9498,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/983-devops-deployment-intern-ci-cd-cloud",
     "raw_snippet": "Build and manage the cloud infrastructure that keeps Shramic online 24/7. Manage our CI/CD pipelines, handle deployments, and ensure 100% uptime.",
-    "listing_id": 2988
+    "listing_id": 2988,
+    "missing": true
   },
   "983-flutter-web-developer-intern": {
     "id": "983-flutter-web-developer-intern",
@@ -9438,7 +9515,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/983-flutter-web-developer-intern",
     "raw_snippet": "Help us leverage the power of Flutter Web. Convert our native mobile UI into a responsive, high-performance web experience for a wider reach.",
-    "listing_id": 2987
+    "listing_id": 2987,
+    "missing": true
   },
   "983-flutter-developer-intern-android-ios": {
     "id": "983-flutter-developer-intern-android-ios",
@@ -9454,7 +9532,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/983-flutter-developer-intern-android-ios",
     "raw_snippet": "Build beautiful, high-performance native apps for the Shramic ecosystem. You'll create the primary mobile experience for millions of workers.",
-    "listing_id": 2986
+    "listing_id": 2986,
+    "missing": true
   },
   "96-full-stack-development": {
     "id": "96-full-stack-development",
@@ -9534,7 +9613,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/167-artificial-intelligence-machine-learning-internship",
     "raw_snippet": "Hands-on internship for building real-world AI/ML applications, including model training, data pipelines, automation, and integration with production-grade systems.",
-    "listing_id": 2879
+    "listing_id": 2879,
+    "missing": true
   },
   "1131-design-of-de-humidification-system": {
     "id": "1131-design-of-de-humidification-system",
@@ -9599,7 +9679,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1000-web-react-developer",
     "raw_snippet": "Work on Reach JS. HTML and CSS",
-    "listing_id": 2777
+    "listing_id": 2777,
+    "missing": true
   },
   "273-full-stack-cloud-internship": {
     "id": "273-full-stack-cloud-internship",
@@ -9712,7 +9793,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1002-odoo-developer",
     "raw_snippet": "We're looking for someone who is able to manage our business management platform which is Odoo.",
-    "listing_id": 2581
+    "listing_id": 2581,
+    "missing": true
   },
   "1069-development-of-ai-based-devops-sre": {
     "id": "1069-development-of-ai-based-devops-sre",
@@ -9775,7 +9857,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1025-front-end-developer-for-openai-based-chatbot",
     "raw_snippet": "Develop a front end based on Python and React for a large openAI based customised BOT.",
-    "listing_id": 2456
+    "listing_id": 2456,
+    "missing": true
   },
   "1019-internship-for-software-testing": {
     "id": "1019-internship-for-software-testing",
@@ -9823,7 +9906,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1000-front-end-developer",
     "raw_snippet": "Work on React JS, HTML, CSS, Type Script ,",
-    "listing_id": 2388
+    "listing_id": 2388,
+    "missing": true
   },
   "968-civil-engineering": {
     "id": "968-civil-engineering",
@@ -9855,7 +9939,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/990-full-stack-development-internship",
     "raw_snippet": "The Full Stack Development Internship at Alphea Innovation is a hands-on training program designed to help students and freshers gain practical experience in both front-end and back-end web development. Interns learn essential technologies...",
-    "listing_id": 2360
+    "listing_id": 2360,
+    "missing": true
   },
   "988-web-development": {
     "id": "988-web-development",
@@ -10174,7 +10259,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/135-lean-and-vsm",
     "raw_snippet": "Digital Lean and Value Stream Mapping",
-    "listing_id": 1825
+    "listing_id": 1825,
+    "missing": true
   },
   "218-data-science-and-ai": {
     "id": "218-data-science-and-ai",
@@ -10350,7 +10436,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/593-telecom-security-and-protocol-fuzzing",
     "raw_snippet": "Hands-on internship in telecom security and protocol fuzzing, focusing on 3GPP standards, vulnerability testing, and real-world tools to build industry-ready skills.",
-    "listing_id": 1393
+    "listing_id": 1393,
+    "missing": true
   },
   "573-avionics-engineer": {
     "id": "573-avionics-engineer",
@@ -10493,7 +10580,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/379-ai-developer-intern",
     "raw_snippet": "As part of your internship, you will work across diverse domains including web development, mobile app development, and applied artificial intelligence",
-    "listing_id": 1157
+    "listing_id": 1157,
+    "missing": true
   },
   "356-full-stack-development-intern": {
     "id": "356-full-stack-development-intern",
@@ -10604,7 +10692,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/424-software-engineering-internship",
     "raw_snippet": "Dhiway's Blockchain based application development",
-    "listing_id": 885
+    "listing_id": 885,
+    "missing": true
   },
   "411-3-months-java-internship": {
     "id": "411-3-months-java-internship",
@@ -11813,7 +11902,7 @@
     "mode": "Onsite",
     "duration": "6 month",
     "stipend_or_fee": "Rs 6000",
-    "deadline": "2026-12-31",
+    "deadline": "2026-12-28",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1444-trainer-iot-embedded-systems",
     "raw_snippet": "Conduct hands-on industrial training programs in Embedded Systems, IoT and Electronics, focusing on microcontroller programming, hardware integration and practical application development.",
@@ -11881,7 +11970,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1285-full-stack-web-development-internship",
     "raw_snippet": "Gain hands on industry experience in full stack web development by working on real-world applications, frontend and backend technologies, database integration, APIs and software development projects under expert technical mentorship.",
-    "listing_id": 19644
+    "listing_id": 19644,
+    "missing": true
   },
   "3467-electrical-engineering-intern-panel-wiring-pcb-assembly": {
     "id": "3467-electrical-engineering-intern-panel-wiring-pcb-assembly",
@@ -12938,7 +13028,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/5210-data-and-analytics",
     "raw_snippet": "developing knowledge and expertise in the filed of data and analytics in the Information Technology domain",
-    "listing_id": 7634
+    "listing_id": 7634,
+    "missing": true
   },
   "5152-5g-nr-physical-layer-l1-intern": {
     "id": "5152-5g-nr-physical-layer-l1-intern",
@@ -13241,7 +13332,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/980-software-engineering-intern-frontend",
     "raw_snippet": "Frontend Internship at ATSPL lets you build modern, production-ready user experiences for an AI-first EdTech SaaS used by real institutions. You’ll work on dashboards, workflows, micro-apps, and AI-assisted interfaces, collaborating closely...",
-    "listing_id": 6300
+    "listing_id": 6300,
+    "missing": true
   },
   "3344-software-development-intern": {
     "id": "3344-software-development-intern",
@@ -13353,7 +13445,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3175-ui-ux-designer",
     "raw_snippet": "Aarambha Invest offers a hands-on internship where students work on real-world projects, gain practical industry exposure, and develop relevant technical and design skills under guided mentorship.",
-    "listing_id": 6066
+    "listing_id": 6066,
+    "missing": true
   },
   "721-digital-marketing": {
     "id": "721-digital-marketing",
@@ -13689,7 +13782,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3366-sde-intern",
     "raw_snippet": "Join Grid R&D as an SDE Intern to build next-generation, AI-powered web solutions. You will work extensively with the MERN Stack (MongoDB, Express, React, Node.js) and integrate cutting-edge Generative AI technologies to solve real-world R&...",
-    "listing_id": 5237
+    "listing_id": 5237,
+    "missing": true
   },
   "3354-full-stack-intern": {
     "id": "3354-full-stack-intern",
@@ -14095,7 +14189,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/268-software-engineer-intern-frontend",
     "raw_snippet": "A Frontend Software Engineer Intern responsible for developing user interfaces, implementing responsive designs, optimizing performance, and collaborating with the development team to build smooth and user-friendly web or mobile application...",
-    "listing_id": 3602
+    "listing_id": 3602,
+    "missing": true
   },
   "1401-software-developer-intern": {
     "id": "1401-software-developer-intern",
@@ -14127,7 +14222,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/641-campus-ambassador",
     "raw_snippet": "Campus Ambassador Internship involves promoting programs on campus through workshops, social media campaigns, and events, earning rewards like cash commissions, certificates, and internship referrals while building leadership skills",
-    "listing_id": 3542
+    "listing_id": 3542,
+    "missing": true
   },
   "206-sceen-design-associate": {
     "id": "206-sceen-design-associate",
@@ -14287,7 +14383,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1317-data-science",
     "raw_snippet": "🧠 Hands-on experience in real-world data analysis projects.",
-    "listing_id": 3325
+    "listing_id": 3325,
+    "missing": true
   },
   "1274-full-stack-developer": {
     "id": "1274-full-stack-developer",
@@ -14303,7 +14400,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1274-full-stack-developer",
     "raw_snippet": "Work closely with our engineering and product teams to build and ship real startup products. You will contribute to both frontend and backend development, integrate APIs, leverage AI/no-code tools, and take features from concept to deployme...",
-    "listing_id": 3239
+    "listing_id": 3239,
+    "missing": true
   },
   "1270-sap-s-4hana-public-cloud-intern": {
     "id": "1270-sap-s-4hana-public-cloud-intern",
@@ -14319,7 +14417,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1270-sap-s-4hana-public-cloud-intern",
     "raw_snippet": "Internship on SAP S/4HANA Public Cloud ERP",
-    "listing_id": 3205
+    "listing_id": 3205,
+    "missing": true
   },
   "1189-software-engineer-intern": {
     "id": "1189-software-engineer-intern",
@@ -14558,7 +14657,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/980-software-engineering-intern-backend",
     "raw_snippet": "Backend Internship at ATSPL gives you hands-on experience building production-grade AI-powered backend systems for an enterprise EdTech SaaS. You’ll design and implement scalable APIs, data models, background jobs, and AI pipelines, working...",
-    "listing_id": 2741
+    "listing_id": 2741,
+    "missing": true
   },
   "890-mechanical-engineering-internship": {
     "id": "890-mechanical-engineering-internship",
@@ -14874,7 +14974,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/570-product-developer-intern",
     "raw_snippet": "Turn ideas into reality by designing, prototyping, and building MeetMux features from concept to production.",
-    "listing_id": 1339
+    "listing_id": 1339,
+    "missing": true
   },
   "570-ios-developer-intern": {
     "id": "570-ios-developer-intern",
@@ -14890,7 +14991,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/570-ios-developer-intern",
     "raw_snippet": "Build and enhance our iOS app for millions of users with smooth, intuitive UI/UX and strong backend integrations.",
-    "listing_id": 1338
+    "listing_id": 1338,
+    "missing": true
   },
   "570-ai-ml-developer-intern": {
     "id": "570-ai-ml-developer-intern",
@@ -14906,7 +15008,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/570-ai-ml-developer-intern",
     "raw_snippet": "Work on cutting-edge AI models, recommendation systems, NLP pipelines, and multimodal AI integration for MeetMux's Mux Intelligence system.",
-    "listing_id": 1337
+    "listing_id": 1337,
+    "missing": true
   },
   "533-software-engineer-intern": {
     "id": "533-software-engineer-intern",
@@ -15209,7 +15312,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/62-technical-business-development-intern",
     "raw_snippet": "We’re looking for a motivated Technical Business Development Intern to join our team at Abhyudaya Software Innovations (abhyudayasw.com). This role blends technology understanding with business strategy, offering hands-on experience in lead...",
-    "listing_id": 385
+    "listing_id": 385,
+    "missing": true
   },
   "74-marketing": {
     "id": "74-marketing",
@@ -19264,7 +19368,8 @@
     "url": "https://vtu.internyet.in/internships/1388-trainee-engineer",
     "raw_snippet": "Trainee",
     "listing_id": 22216,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "994-agentic-ai-engineering-internship-with-python": {
     "id": "994-agentic-ai-engineering-internship-with-python",
@@ -19281,7 +19386,8 @@
     "url": "https://vtu.internyet.in/internships/994-agentic-ai-engineering-internship-with-python",
     "raw_snippet": "Build a Python agent that reads job descriptions, cites the original lines and asks for clarification when requirements conflict.",
     "listing_id": 22092,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "994-python-full-stack-internship-with-generative-ai": {
     "id": "994-python-full-stack-internship-with-generative-ai",
@@ -19298,7 +19404,8 @@
     "url": "https://vtu.internyet.in/internships/994-python-full-stack-internship-with-generative-ai",
     "raw_snippet": "Build a Python and React dashboard that matches project work to job requirements. Use AI to suggest a practice task for a missing skill.",
     "listing_id": 22091,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "994-java-full-stack-internship-with-generative-ai": {
     "id": "994-java-full-stack-internship-with-generative-ai",
@@ -19315,7 +19422,8 @@
     "url": "https://vtu.internyet.in/internships/994-java-full-stack-internship-with-generative-ai",
     "raw_snippet": "Build a campus drive tracker with Java, Spring Boot and React. Check eligibility, track applications and use AI to explain each result.",
     "listing_id": 22090,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "13354-ai-engineering-intern-code-search-and-project-intelligence": {
     "id": "13354-ai-engineering-intern-code-search-and-project-intelligence",
@@ -20620,7 +20728,8 @@
     "url": "https://vtu.internyet.in/internships/999-python-full-stack-development-with-basic-ai",
     "raw_snippet": "Thought Process offers industry-oriented internships in ‘Python Full Stack Development with Basic’. The projects cover relevant technologies, hands-on training, practical assignments, assessments and capstone projects. Students receive live...",
     "listing_id": 19389,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "999-ai-engineering-for-freshers": {
     "id": "999-ai-engineering-for-freshers",
@@ -20637,7 +20746,8 @@
     "url": "https://vtu.internyet.in/internships/999-ai-engineering-for-freshers",
     "raw_snippet": "Thought Process offers an industry-oriented AI Engineering Internship Programme, covering Artificial Intelligence, Machine Learning, Generative AI, Large Language Models (LLMs), AI Agents, Retrieval-Augmented Generation (RAG) and automated...",
     "listing_id": 19387,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "999-advanced-ui-ux-and-product-thinking-for-freshers": {
     "id": "999-advanced-ui-ux-and-product-thinking-for-freshers",
@@ -20654,7 +20764,8 @@
     "url": "https://vtu.internyet.in/internships/999-advanced-ui-ux-and-product-thinking-for-freshers",
     "raw_snippet": "Thought Process offers an industry-oriented internship in Advanced UI/UX and Product Development. The programme covers frontend technologies, user experience, product thinking, accessibility, usability and modern web application development...",
     "listing_id": 19386,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "999-servicenow-for-freshers": {
     "id": "999-servicenow-for-freshers",
@@ -20671,7 +20782,8 @@
     "url": "https://vtu.internyet.in/internships/999-servicenow-for-freshers",
     "raw_snippet": "Thought Process offers an industry-oriented internship in ServiceNow Development, covering ServiceNow platform fundamentals, IT Service Management (ITSM), application development, scripting, workflow automation and AI-powered enterprise sol...",
     "listing_id": 19384,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "932-software-intern": {
     "id": "932-software-intern",
@@ -20790,7 +20902,8 @@
     "url": "https://vtu.internyet.in/internships/450-ai-and-ml-using-python",
     "raw_snippet": "Software Development in Python",
     "listing_id": 18773,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "11996-web-application-engineering": {
     "id": "11996-web-application-engineering",
@@ -20807,7 +20920,8 @@
     "url": "https://vtu.internyet.in/internships/11996-web-application-engineering",
     "raw_snippet": "Design and develop high-performance, AI-ready web applications for enterprise clients using Next.js, React.js, Tailwind CSS, and AWS cloud infrastructure.",
     "listing_id": 18353,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "461-digital-marketing": {
     "id": "461-digital-marketing",
@@ -20960,7 +21074,8 @@
     "url": "https://vtu.internyet.in/internships/11996-mobile-application-development-+-ai-integration",
     "raw_snippet": "Build cross-platform mobile applications with AI-powered features, seamless UX, and cloud-connected backends using React Native and AWS.",
     "listing_id": 18181,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "11996-full-stack-development-+-ai-integration": {
     "id": "11996-full-stack-development-+-ai-integration",
@@ -20977,7 +21092,8 @@
     "url": "https://vtu.internyet.in/internships/11996-full-stack-development-+-ai-integration",
     "raw_snippet": "Build and scale AI-powered e-commerce features including product catalogues, payment flows, and smart recommendations using Next.js and AWS.",
     "listing_id": 18180,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "351-digital-marketing": {
     "id": "351-digital-marketing",
@@ -21028,7 +21144,8 @@
     "url": "https://vtu.internyet.in/internships/790-web-development-intern",
     "raw_snippet": "Web Development Intern with a strong foundation in front-end and back-end technologies, eager to build responsive, user-centric web applications and gain hands-on industry experience at Valour Technologies.",
     "listing_id": 14736,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "6320-front-end-web-development-responsive-website-design-using-html-and-css": {
     "id": "6320-front-end-web-development-responsive-website-design-using-html-and-css",
@@ -21180,7 +21297,8 @@
     "url": "https://vtu.internyet.in/internships/659-vlsi-design-fundamentals",
     "raw_snippet": "The 3-Month VLSI Fundamentals Internship Program is designed to provide students with a strong foundation in semiconductor and chip design concepts. The program covers essential VLSI domains including Digital Electronics, CMOS basics, Veril...",
     "listing_id": 3131,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "463-java-full-stack-development-intern": {
     "id": "463-java-full-stack-development-intern",
@@ -21399,7 +21517,8 @@
     "url": "https://vtu.internyet.in/internships/800-business-development-internship",
     "raw_snippet": "Join Vijesha IT Services LLP as a Business Development Intern in our Digital Marketing vertical! Gain hands-on experience in B2B sales, lead generation, client acquisition, market research, and digital marketing solutions. Work with potenti...",
     "listing_id": 20712,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "13110-manufacturing-production": {
     "id": "13110-manufacturing-production",
