@@ -3584,7 +3584,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/9131-mba-business-development",
     "raw_snippet": "We are looking for motivated MBA students who are eager to gain practical business experience in a dynamic engineering and technology-driven environment. This internship provides exposure to business strategy, operations, marketing, custome...",
-    "listing_id": 17338
+    "listing_id": 17338,
+    "missing": true
   },
   "9131-industrial-design-intern": {
     "id": "9131-industrial-design-intern",
@@ -3600,7 +3601,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/9131-industrial-design-intern",
     "raw_snippet": "We are looking for enthusiastic and creative Industrial Design Interns who are passionate about transforming ideas into practical, manufacturable products. This internship offers hands-on experience in product design, mechanical development...",
-    "listing_id": 17337
+    "listing_id": 17337,
+    "missing": true
   },
   "1113-machine-learning-for-beginners": {
     "id": "1113-machine-learning-for-beginners",
@@ -3727,7 +3729,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/9131-internship-for-electronics-engineer-1",
     "raw_snippet": "Candidate should be able to work to senior electronic designers and assist them. Should have knowledge in image processing)",
-    "listing_id": 16168
+    "listing_id": 16168,
+    "missing": true
   },
   "10969-qt-development": {
     "id": "10969-qt-development",
@@ -3759,7 +3762,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/9131-mechanical-product-design-development",
     "raw_snippet": "We sculpt your ideas into master pieces, Your single destination for all design challenges",
-    "listing_id": 15645
+    "listing_id": 15645,
+    "missing": true
   },
   "3935-full-stack-web-development": {
     "id": "3935-full-stack-web-development",
