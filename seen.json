@@ -2804,7 +2804,7 @@
     "mode": "Onsite",
     "duration": "4 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/809-mca-exclusive-python-full-stack-+ai",
     "raw_snippet": "An exclusive internship program for MCA students covering Python Full Stack Development and Artificial Intelligence. Gain hands-on experience in Python, Django/Flask, HTML, CSS, JavaScript, databases, AI integration, and real-time project d...",
@@ -2836,7 +2836,7 @@
     "mode": "Onsite",
     "duration": "4 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/809-robotics-internship",
     "raw_snippet": "Gain hands-on experience in robotics, automation, robot programming, AI integration, sensors, computer vision, and autonomous navigation through industry-oriented training and real-time projects.",
@@ -21009,7 +21009,8 @@
     "url": "https://vtu.internyet.in/internships/12002-pythonfullstackdeveloperwithai",
     "raw_snippet": "Full Stack development internship focused on Python, frontend technologies, databases, APIs, and AI-assisted development tools. Interns will receive structured training and work on real-world web applications involving frontend, backend, da...",
     "listing_id": 17004,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "790-web-development-intern": {
     "id": "790-web-development-intern",
