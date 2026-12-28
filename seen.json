@@ -12124,7 +12124,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/210-embedded-product-development",
     "raw_snippet": "An internship for developing embedded products for real time applications.",
-    "listing_id": 15678
+    "listing_id": 15678,
+    "missing": true
   },
   "9888-image-processing": {
     "id": "9888-image-processing",
