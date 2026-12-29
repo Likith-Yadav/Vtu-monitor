@@ -22901,7 +22901,8 @@
     "url": "https://vtu.internyet.in/internships/1005-vlsi-design-verification-project-intern",
     "raw_snippet": "VLSI Design Verification is a high demand Semiconductor domain role for functional verification of chip designs to ensure functional correctness.",
     "listing_id": 22544,
-    "first_seen": "2026-12-29T10:00:50Z"
+    "first_seen": "2026-12-29T10:00:50Z",
+    "missing": true
   },
   "13695-mechanical-design-engineer-internship": {
     "id": "13695-mechanical-design-engineer-internship",
@@ -23610,7 +23611,7 @@
     "mode": "Onsite",
     "duration": "3 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/948-full-stack-web-development-internship",
     "raw_snippet": "A onsite internship building real web applications with React, Node.js and MongoDB, mentored by our in-house development team.",
