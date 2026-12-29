@@ -797,7 +797,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12920-iot-ai-software-development-smart-fleet-and-mobility-solutions",
     "raw_snippet": "Gain hands-on experience in developing intelligent fleet management and mobility solutions using IoT, Artificial Intelligence, real-time data analytics and cloud-based technologies. Interns will contribute to Fleexa, Apprikart's proprietary...",
-    "listing_id": 20238
+    "listing_id": 20238,
+    "missing": true
   },
   "12922-vlsi-design-semiconductor-technology": {
     "id": "12922-vlsi-design-semiconductor-technology",
