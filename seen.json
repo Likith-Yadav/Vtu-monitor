@@ -10140,7 +10140,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/782-drone-electronic-intern",
     "raw_snippet": "Hands-on internship in robotics and drone development. Interns will work on building, testing, and calibrating real projects at Roberon Technologies LLP, Bengaluru. Ideal for students passionate about electronics, embedded systems, and auto...",
-    "listing_id": 2033
+    "listing_id": 2033,
+    "missing": true
   },
   "117-web-development": {
     "id": "117-web-development",
