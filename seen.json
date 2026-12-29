@@ -23701,5 +23701,22 @@
     "raw_snippet": "Develop modern full stack web applications using MongoDB, React, Node.js and JavaScript with practical exposure to frontend, backend, databases and application development.",
     "listing_id": 18205,
     "first_seen": "2026-12-29T10:00:50Z"
+  },
+  "14216-trainee-it-engineer": {
+    "id": "14216-trainee-it-engineer",
+    "title": "Trainee IT Engineer",
+    "company": "Robust Materials Technology Private Limited",
+    "type": "Stipend",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Onsite",
+    "duration": "6 month",
+    "stipend_or_fee": "Rs 5000-25000",
+    "deadline": "2027-01-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/14216-trainee-it-engineer",
+    "raw_snippet": "Build and improve web applications that support our biotechnology work, gaining hands-on experience in front-end, back-end and database development.",
+    "listing_id": 23949,
+    "first_seen": "2026-12-29T12:01:44Z"
   }
 }
