@@ -954,7 +954,7 @@
     "mode": "Hybrid",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/388-ai-full-stack-engineer",
     "raw_snippet": "Build production-ready full-stack applications using industry-grade technologies and modern AI tools.",
@@ -1649,7 +1649,7 @@
     "mode": "Hybrid",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": 1000,
     "url": "https://vtu.internyet.in/internships/388-ai-engineer-with-full-stack",
     "raw_snippet": "Build production-ready full-stack applications using industry grade technologies and modern AI tools.",
@@ -7473,7 +7473,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/109-industrial-automation-robotics-internship",
     "raw_snippet": "Hands-on experience in automation, control systems, and robotics integration. As an intern, you’ll assist in designing, developing, and testing automation solutions using sensors, actuators, PLCs, and robotic systems. This role offers pract...",
-    "listing_id": 5045
+    "listing_id": 5045,
+    "missing": true
   },
   "3152-medical-device-engineering-intern": {
     "id": "3152-medical-device-engineering-intern",
@@ -12032,7 +12033,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/976-software-intern",
     "raw_snippet": "Full-time research, article and devop work",
-    "listing_id": 18925
+    "listing_id": 18925,
+    "missing": true
   },
   "886-java-full-stack-development-internship-project-deployment-program-with-google-collaborated-projects": {
     "id": "886-java-full-stack-development-internship-project-deployment-program-with-google-collaborated-projects",
@@ -13845,7 +13847,8 @@
     "total_positions": 100,
     "url": "https://vtu.internyet.in/internships/109-business-development-associate-technical-sales-intern",
     "raw_snippet": "Join our team as a Business Development Associate (Technical Sales Intern) and gain hands-on experience in industrial automation and EdTech solution. You'll work closely with our sales and technology teams to identify leads, engage clients,...",
-    "listing_id": 5162
+    "listing_id": 5162,
+    "missing": true
   },
   "3240-academic-operations-associate": {
     "id": "3240-academic-operations-associate",
@@ -14443,7 +14446,7 @@
     "mode": "Hybrid",
     "duration": "6",
     "stipend_or_fee": "Rs 15000.00",
-    "deadline": "2026-02-28",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1189-software-engineer-intern",
     "raw_snippet": "Software Development, Testing and implementation",
@@ -19265,7 +19268,8 @@
     "url": "https://vtu.internyet.in/internships/976-full-stack-web-development-internship-hybrid",
     "raw_snippet": "A project-based Web Development Internship offering hands-on experience in designing, developing, and testing responsive web applications using modern frontend and backend technologies. Students will work on practical development tasks, gai...",
     "listing_id": 22984,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "976-ai-machine-learning-hybrid": {
     "id": "976-ai-machine-learning-hybrid",
@@ -19282,7 +19286,8 @@
     "url": "https://vtu.internyet.in/internships/976-ai-machine-learning-hybrid",
     "raw_snippet": "Project-based AI/ML internship covering Python, machine learning, deep learning and deployment, taught through Akhyan's game-style skill map with mentor guidance.",
     "listing_id": 22982,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "976-embedded-systems-internship-hybrid": {
     "id": "976-embedded-systems-internship-hybrid",
@@ -19299,7 +19304,8 @@
     "url": "https://vtu.internyet.in/internships/976-embedded-systems-internship-hybrid",
     "raw_snippet": "Hands-on embedded systems internship covering embedded C, ARM/STM32, interfacing, RTOS and debugging, taught through Akhyan's device-based skill map.",
     "listing_id": 22979,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "976-vlsi-design-internship-hybrid": {
     "id": "976-vlsi-design-internship-hybrid",
@@ -19316,7 +19322,8 @@
     "url": "https://vtu.internyet.in/internships/976-vlsi-design-internship-hybrid",
     "raw_snippet": "Foundation-level VLSI internship covering CMOS, Verilog/SystemVerilog, RTL simulation and FPGA prototyping, using free tools and Akhyan's skill map.",
     "listing_id": 22978,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "122-embedded-systems-iot-aiml-datascience-externals": {
     "id": "122-embedded-systems-iot-aiml-datascience-externals",
@@ -21341,7 +21348,7 @@
     "mode": "Onsite",
     "duration": "4 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/461-python-fullstack-internship",
     "raw_snippet": "Learn Python Fullstack development through hands-on projects. Gain backend and frontend skills, build full applications, and receive a completion certificate.",
@@ -21358,7 +21365,7 @@
     "mode": "Onsite",
     "duration": "4 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/461-web-design-and-development-internship",
     "raw_snippet": "This internship provides students with hands-on experience in modern web design and development practices. Interns will work on live projects under expert guidance, learn industry-standard tools and frameworks, and gain exposure to real-wor...",
@@ -21811,7 +21818,8 @@
     "url": "https://vtu.internyet.in/internships/461-business-development-interns",
     "raw_snippet": "We are seeking a proactive Business Development Intern to assist in generating leads, engaging with clients, and supporting the growth of new business opportunities. The role involves client interaction, relationship building, and effective...",
     "listing_id": 5387,
-    "first_seen": "2026-12-25T16:55:01Z"
+    "first_seen": "2026-12-25T16:55:01Z",
+    "missing": true
   },
   "461-digital-marketing-internship": {
     "id": "461-digital-marketing-internship",
@@ -22660,7 +22668,7 @@
     "mode": "Hybrid",
     "duration": "3 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2026-12-29",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/13032-software-developer-intern",
     "raw_snippet": "Join AeroAspire's engineering team to develop and improve real-world software products in the aviation technology and AI-powered education space. Work on application development, feature implementation, API integration, debugging, testing,...",
@@ -23052,7 +23060,7 @@
     "mode": "Hybrid",
     "duration": "6 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/13183-full-stack-developer-intern",
     "raw_snippet": "Build and scale end-to-end features for GalliGooo’s hyperlocal street food delivery platform using Flutter Flow, Supabase, and PostgreSQL.",
@@ -23178,7 +23186,8 @@
     "url": "https://vtu.internyet.in/internships/12571-marketing-business-development-technology-and-edtech",
     "raw_snippet": "Industry-oriented internship focused on sales, digital marketing, lead generation, institutional collaborations, customer relationship management, branding and business development in the technology and education sectors.",
     "listing_id": 21273,
-    "first_seen": "2026-12-29T10:00:50Z"
+    "first_seen": "2026-12-29T10:00:50Z",
+    "missing": true
   },
   "942-founders-office-intern": {
     "id": "942-founders-office-intern",
@@ -23395,7 +23404,7 @@
     "mode": "Hybrid",
     "duration": "3 month",
     "stipend_or_fee": "",
-    "deadline": "2026-12-30",
+    "deadline": "2026-12-31",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/13446-software-engineering-intern",
     "raw_snippet": "3 months internship | BE - CS, IS, IT | BTech | BCA | MCA",
@@ -23724,5 +23733,39 @@
     "raw_snippet": "Build and improve web applications that support our biotechnology work, gaining hands-on experience in front-end, back-end and database development.",
     "listing_id": 23949,
     "first_seen": "2026-12-29T12:01:44Z"
+  },
+  "1475-web-development-internship": {
+    "id": "1475-web-development-internship",
+    "title": "Web Development Internship",
+    "company": "Zefender",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "4 month",
+    "stipend_or_fee": "",
+    "deadline": "2027-01-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/1475-web-development-internship",
+    "raw_snippet": "The Web Development Internship at Zefender offers practical exposure to designing, developing, and maintaining web applications. Interns will explore frontend and backend technologies, database management, API integration, and modern web de...",
+    "listing_id": 22472,
+    "first_seen": "2026-12-29T17:57:08Z"
+  },
+  "1475-frontend-development-internship": {
+    "id": "1475-frontend-development-internship",
+    "title": "Frontend Development Internship",
+    "company": "Zefender",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "4 month",
+    "stipend_or_fee": "",
+    "deadline": "2027-01-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/1475-frontend-development-internship",
+    "raw_snippet": "The Frontend Development Internship at Zefender provides practical exposure to designing and developing responsive, interactive, and user-friendly web interfaces using modern frontend technologies, frameworks, and development practices.",
+    "listing_id": 22469,
+    "first_seen": "2026-12-29T17:57:08Z"
   }
 }
