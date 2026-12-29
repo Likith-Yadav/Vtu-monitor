@@ -23090,7 +23090,8 @@
     "url": "https://vtu.internyet.in/internships/13795-embedded-engineer",
     "raw_snippet": "Work on embedded systems, microcontrollers, sensors, IoT devices, and hardware-software integration. Gain hands-on experience in developing, testing, and troubleshooting real-world embedded solutions.",
     "listing_id": 22726,
-    "first_seen": "2026-12-29T10:00:50Z"
+    "first_seen": "2026-12-29T10:00:50Z",
+    "missing": true
   },
   "13773-marketing-intern": {
     "id": "13773-marketing-intern",
