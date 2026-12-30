@@ -11844,7 +11844,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/180-intern-software-engineer",
     "raw_snippet": "Software Engineer Intern responsible for developing, testing, and maintaining software features under the guidance of senior engineers. Collaborated with cross-functional teams, debugged issues, wrote clean and efficient code, and contribut...",
-    "listing_id": 20782
+    "listing_id": 20782,
+    "missing": true
   },
   "1035-generative-ai-llm-ai-agent-intern": {
     "id": "1035-generative-ai-llm-ai-agent-intern",
@@ -14487,7 +14488,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/180-software-engineer-intern",
     "raw_snippet": "Software Engineer Intern responsible for developing, testing, and maintaining software features under the guidance of senior engineers. Collaborated with cross-functional teams, debugged issues, wrote clean and efficient code, and contribut...",
-    "listing_id": 3138
+    "listing_id": 3138,
+    "missing": true
   },
   "1219-full-stack-with-ai-module-integration": {
     "id": "1219-full-stack-with-ai-module-integration",
@@ -20128,7 +20130,7 @@
     "mode": "Hybrid",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-04",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/362-python-full-stack-web-development-internship-2027-glbg",
     "raw_snippet": "This internship provides practical, industry-oriented training in Full Stack Web Development using MEAN and MERN technologies. Students will learn front-end and back-end development, JavaScript, Angular/React, Node.js, Express.js, MongoDB,...",
