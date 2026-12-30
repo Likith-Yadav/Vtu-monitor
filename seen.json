@@ -3593,7 +3593,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/3284-java-full-stack-application-development",
     "raw_snippet": "Hands-on internship in building web applications with Java, including front-end development, REST APIs, and database integration.",
-    "listing_id": 17454
+    "listing_id": 17454,
+    "missing": true
   },
   "9131-mba-business-development": {
     "id": "9131-mba-business-development",
