@@ -5025,7 +5025,7 @@
     "title": "Analog Layout Internship",
     "company": "VLSIGuru Learning Private Limited",
     "type": "Free",
-    "status": "closed",
+    "status": "open",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "4",
@@ -5033,14 +5033,15 @@
     "deadline": "2026-12-31",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/630-analog-layout-internship",
-    "raw_snippet": "Hands on Expsoure to industrial tools"
+    "raw_snippet": "Hands on Expsoure to industrial tools",
+    "listing_id": 10891
   },
   "630-rtl-design-and-integration-internship": {
     "id": "630-rtl-design-and-integration-internship",
     "title": "RTL Design and Integration Internship",
     "company": "VLSIGuru Learning Private Limited",
     "type": "Free",
-    "status": "closed",
+    "status": "open",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "4",
@@ -5048,7 +5049,8 @@
     "deadline": "2026-12-31",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/630-rtl-design-and-integration-internship",
-    "raw_snippet": "Hands on Expsoure to industrial tools"
+    "raw_snippet": "Hands on Expsoure to industrial tools",
+    "listing_id": 10874
   },
   "7556-intern-trainee-detailer": {
     "id": "7556-intern-trainee-detailer",
@@ -5087,7 +5089,7 @@
     "title": "Design and Verification Internship",
     "company": "VLSIGuru Learning Private Limited",
     "type": "Free",
-    "status": "closed",
+    "status": "open",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "4",
@@ -5095,7 +5097,8 @@
     "deadline": "2026-12-31",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/630-design-and-verification-internship",
-    "raw_snippet": "Duration: 25 Hrs"
+    "raw_snippet": "Duration: 25 Hrs",
+    "listing_id": 10833
   },
   "7203-ai-internship-generative-ai-data-engineering": {
     "id": "7203-ai-internship-generative-ai-data-engineering",
@@ -5134,7 +5137,7 @@
     "title": "DFT Training cum Internship",
     "company": "VLSIGuru Learning Private Limited",
     "type": "Free",
-    "status": "closed",
+    "status": "open",
     "location": "Bengaluru Urban",
     "mode": "Hybrid",
     "duration": "4",
@@ -5142,7 +5145,8 @@
     "deadline": "2026-12-31",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/630-dft-training-cum-internship",
-    "raw_snippet": "Duration: 25 Hrs"
+    "raw_snippet": "Duration: 25 Hrs",
+    "listing_id": 10805
   },
   "7565-site-engineer": {
     "id": "7565-site-engineer",
