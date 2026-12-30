@@ -3275,7 +3275,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/970-genai-engineer",
     "raw_snippet": "Step into the future of Artificial Intelligence with our Generative AI Engineer Internship. Gain hands-on experience in building intelligent applications powered by Large Language Models (LLMs), prompt engineering, AI agents, and Retrieval-...",
-    "listing_id": 19181
+    "listing_id": 19181,
+    "missing": true
   },
   "1283-embedded-engineer": {
     "id": "1283-embedded-engineer",
@@ -24411,5 +24412,22 @@
     "raw_snippet": "Devops engineer",
     "listing_id": 4644,
     "first_seen": "2026-12-30T07:05:50Z"
+  },
+  "13335-software-development-engineer-intern": {
+    "id": "13335-software-development-engineer-intern",
+    "title": "Software Development Engineer Intern",
+    "company": "FluxGen Sustainable Technologies Pvt.Ltd.",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "6 month",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/13335-software-development-engineer-intern",
+    "raw_snippet": "FluxGen Sustainable Technologies is looking for a motivated and enthusiastic Software Development Engineer (SDE) Intern to join its technology team in Bengaluru. As an SDE Intern, you will work on developing, testing and improving software...",
+    "listing_id": 23328,
+    "first_seen": "2026-12-30T09:20:06Z"
   }
 }
