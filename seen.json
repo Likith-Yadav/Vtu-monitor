@@ -923,7 +923,7 @@
     "mode": "Onsite",
     "duration": "6 month",
     "stipend_or_fee": "",
-    "deadline": "2027-01-11",
+    "deadline": "2027-01-10",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12745-junior-embedded-engineer-intern",
     "raw_snippet": "End-to-end automotive cybersecurity solutions for connected vehicles are developed.",
@@ -1781,7 +1781,7 @@
     "mode": "Hybrid",
     "duration": "3",
     "stipend_or_fee": "",
-    "deadline": "2027-01-02",
+    "deadline": "2027-01-11",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/10556-full-stack-development-intern",
     "raw_snippet": "End-to-end internship covering frontend, backend, databases, and deployment workflows.",
@@ -1797,7 +1797,7 @@
     "mode": "Hybrid",
     "duration": "3",
     "stipend_or_fee": "",
-    "deadline": "2027-01-03",
+    "deadline": "2027-01-11",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/10556-ui-ux-design-intern",
     "raw_snippet": "Creative internship focused on designing intuitive, user-friendly digital interfaces and user experiences.",
@@ -1884,7 +1884,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/10072-web-design-application-development",
     "raw_snippet": "This internship under ME-RIISE Foundation focuses on the design and development of web applications, dashboards, and digital platforms to support innovation, incubation, events, and institutional activities. Interns will gain hands-on exper...",
-    "listing_id": 14186
+    "listing_id": 14186,
+    "missing": true
   },
   "10072-pcb-design-and-development": {
     "id": "10072-pcb-design-and-development",
@@ -1900,7 +1901,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/10072-pcb-design-and-development",
     "raw_snippet": "PCB design is a core activity under Electronic System Design and Manufacturing (ESDM), forming an essential part of hardware development, prototyping, and electronics product realization.",
-    "listing_id": 14181
+    "listing_id": 14181,
+    "missing": true
   },
   "6365-embedded-system-iot": {
     "id": "6365-embedded-system-iot",
@@ -10790,7 +10792,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/271-aiml-developer",
     "raw_snippet": "An AI/ML internship offers hands-on experience in building and training machine learning models, handling data, and applying algorithms to solve real-world problems. It helps interns strengthen skills in Python, data science tools, and AI a...",
-    "listing_id": 777
+    "listing_id": 777,
+    "missing": true
   },
   "246-data-science-internship": {
     "id": "246-data-science-internship",
@@ -11371,7 +11374,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/12715-community-development-intern",
     "raw_snippet": "Selected candidates will be responsible for lead generation, client engagement, relationship management, and supporting sales and marketing initiatives. This opportunity offers valuable exposure to business development within the EdTech ind...",
-    "listing_id": 19624
+    "listing_id": 19624,
+    "missing": true
   },
   "1101-testing-engineer": {
     "id": "1101-testing-engineer",
@@ -11956,7 +11960,7 @@
     "mode": "Onsite",
     "duration": "4 month",
     "stipend_or_fee": "Rs 8000",
-    "deadline": "2027-01-11",
+    "deadline": "2026-12-31",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/327-professional-internship-in-mechanical-product-design-manufacturing-engineering-industry-oriented-design-analysis-and-manufacturing",
     "raw_snippet": "Gain hands-on industry-oriented experience in mechanical product design, 3D modelling, engineering analysis, and manufacturing processes. Develop practical skills in product development, parametric modelling, assembly design, engineering do...",
@@ -11972,7 +11976,7 @@
     "mode": "Onsite",
     "duration": "6 month",
     "stipend_or_fee": "Rs 8000",
-    "deadline": "2027-01-11",
+    "deadline": "2026-12-31",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/327-bim-based-building-design-and-coordination-using-revit-architecture-and-navisworks",
     "raw_snippet": "Gain practical, industry-oriented experience in Autodesk Revit Architecture and Navisworks through hands-on BIM modelling assignments. Learn to develop intelligent 3D architectural models, prepare construction documentation, and perform mod...",
@@ -12092,7 +12096,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/8812-embedded-systems-internship",
     "raw_snippet": "Embedded and Electronics Enthusiastic can apply",
-    "listing_id": 18084
+    "listing_id": 18084,
+    "missing": true
   },
   "886-software-testing-internship-project-deployment-program-with-google-collaborated-projects": {
     "id": "886-software-testing-internship-project-deployment-program-with-google-collaborated-projects",
@@ -12232,7 +12237,7 @@
     "mode": "Onsite",
     "duration": "4",
     "stipend_or_fee": "Rs 14000.00",
-    "deadline": "2027-01-11",
+    "deadline": "2027-01-10",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1068-marketing-intern",
     "raw_snippet": "A Marketing Intern at YHills supports the marketing team in promoting the company’s programs and building partnerships with colleges and organizations. The role involves cold calling, B2B outreach, coordinating with institutions, generating...",
@@ -12664,7 +12669,7 @@
     "mode": "Onsite",
     "duration": "4",
     "stipend_or_fee": "Rs 15000.00",
-    "deadline": "2027-01-11",
+    "deadline": "2027-01-10",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1068-business-development-intern",
     "raw_snippet": "BDA",
@@ -22055,7 +22060,7 @@
     "mode": "Onsite",
     "duration": "4",
     "stipend_or_fee": "",
-    "deadline": "2026-08-31",
+    "deadline": "2027-01-11",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/25-software-developer-intern",
     "raw_snippet": "Internship for Software Development",
@@ -24521,5 +24526,90 @@
     "raw_snippet": "Responsible for developing, testing, and maintaining software applications while ensuring quality, functionality, and performance through comprehensive testing and defect resolution.",
     "listing_id": 17155,
     "first_seen": "2026-12-31T02:44:52Z"
+  },
+  "1450-ui-ux": {
+    "id": "1450-ui-ux",
+    "title": "UI/UX",
+    "company": "Continum",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3",
+    "stipend_or_fee": "",
+    "deadline": "2026-02-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/1450-ui-ux",
+    "raw_snippet": "Hands on UI UX internship focused on real product design, user research, and shipping live experiences.",
+    "listing_id": 15435,
+    "first_seen": "2026-12-31T14:28:15Z"
+  },
+  "12007-stringstack-forward-deployed-ai-assisted-software-engineer-hybrid-free": {
+    "id": "12007-stringstack-forward-deployed-ai-assisted-software-engineer-hybrid-free",
+    "title": "Stringstack - Forward Deployed AI Assisted Software Engineer - Hybrid - FREE",
+    "company": "StringStack",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "4 month",
+    "stipend_or_fee": "",
+    "deadline": "2027-01-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/12007-stringstack-forward-deployed-ai-assisted-software-engineer-hybrid-free",
+    "raw_snippet": "A 3 months structured internship program focusing on Software Development (Python, SQL, DSA, and project-based application development) with professional communication coaching and industry-relevant projects.",
+    "listing_id": 24520,
+    "first_seen": "2026-12-31T14:28:15Z"
+  },
+  "12007-stringstack-forward-deployed-ai-assisted-software-engineer-free-hybrid-csr-irp": {
+    "id": "12007-stringstack-forward-deployed-ai-assisted-software-engineer-free-hybrid-csr-irp",
+    "title": "Stringstack - Forward Deployed AI Assisted Software Engineer - Free Hybrid: (CSR)IRP",
+    "company": "StringStack",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "4 month",
+    "stipend_or_fee": "",
+    "deadline": "2027-01-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/12007-stringstack-forward-deployed-ai-assisted-software-engineer-free-hybrid-csr-irp",
+    "raw_snippet": "A 3 months structured internship program focusing on Software Development (Python, SQL, DSA, and project-based application development) with professional communication coaching and industry-relevant projects.",
+    "listing_id": 24504,
+    "first_seen": "2026-12-31T14:28:15Z"
+  },
+  "12007-stringstack-forward-deployed-ai-assisted-software-engineer-hybrid-free-csr-irp": {
+    "id": "12007-stringstack-forward-deployed-ai-assisted-software-engineer-hybrid-free-csr-irp",
+    "title": "Stringstack - Forward Deployed AI Assisted Software Engineer - hybrid - FREE: (CSR)IRP",
+    "company": "StringStack",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "4 month",
+    "stipend_or_fee": "",
+    "deadline": "2027-01-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/12007-stringstack-forward-deployed-ai-assisted-software-engineer-hybrid-free-csr-irp",
+    "raw_snippet": "A 3 months structured internship program focusing on Software Development (Python, SQL, DSA, and project-based application development) with professional communication coaching and industry-relevant projects.",
+    "listing_id": 24460,
+    "first_seen": "2026-12-31T14:28:15Z"
+  },
+  "1450-ai-engineer-intern": {
+    "id": "1450-ai-engineer-intern",
+    "title": "AI Engineer Intern",
+    "company": "Continum",
+    "type": "Stipend",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Onsite",
+    "duration": "4 month",
+    "stipend_or_fee": "Rs 10000-15000",
+    "deadline": "2027-01-04",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/1450-ai-engineer-intern",
+    "raw_snippet": "We're looking for an AI Engineer Intern who enjoys building things, experimenting with new technologies, and turning ideas into working products.",
+    "listing_id": 23782,
+    "first_seen": "2026-12-31T14:28:15Z"
   }
 }
