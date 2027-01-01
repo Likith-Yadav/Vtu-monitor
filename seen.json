@@ -11553,7 +11553,8 @@
     "total_positions": 25,
     "url": "https://vtu.internyet.in/internships/10372-valuation-site-engineer-intern",
     "raw_snippet": "The Valuation Site Engineer is responsible for conducting thorough site inspections and property assessments in accordance with building by-laws and regulations. This role involves gathering detailed feedback on properties and locations, co...",
-    "listing_id": 14660
+    "listing_id": 14660,
+    "missing": true
   },
   "6402-site-engineer": {
     "id": "6402-site-engineer",
