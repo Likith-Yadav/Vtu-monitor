@@ -11212,7 +11212,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/161-mdf-file-formatting",
     "raw_snippet": "MDF file creation and parsing using python",
-    "listing_id": 20622
+    "listing_id": 20622,
+    "missing": true
   },
   "12660-business-development-associate": {
     "id": "12660-business-development-associate",
