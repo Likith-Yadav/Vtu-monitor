@@ -11343,7 +11343,8 @@
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/342-junior-ai-research-associate-2",
     "raw_snippet": "The Junior AI Research Associate works alongside ROOMAN's AI team to build, test and deploy real AI products on live projects, using large language models, retrieval-augmented generation and agentic frameworks. The role mixes structured lea...",
-    "listing_id": 20055
+    "listing_id": 20055,
+    "missing": true
   },
   "12737-ai-backend-intern": {
     "id": "12737-ai-backend-intern",
