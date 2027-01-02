@@ -24548,7 +24548,7 @@
     "mode": "Hybrid",
     "duration": "3",
     "stipend_or_fee": "",
-    "deadline": "2026-02-04",
+    "deadline": "2027-01-10",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1450-ui-ux",
     "raw_snippet": "Hands on UI UX internship focused on real product design, user research, and shipping live experiences.",
@@ -24616,7 +24616,7 @@
     "mode": "Onsite",
     "duration": "4 month",
     "stipend_or_fee": "Rs 10000-15000",
-    "deadline": "2027-01-04",
+    "deadline": "2027-01-10",
     "total_positions": null,
     "url": "https://vtu.internyet.in/internships/1450-ai-engineer-intern",
     "raw_snippet": "We're looking for an AI Engineer Intern who enjoys building things, experimenting with new technologies, and turning ideas into working products.",
@@ -24639,5 +24639,22 @@
     "raw_snippet": "Full-time remote internship verifying ReliFrame's reliability predictions against MIL-HDBK-217F, IEC 61709 and SR-332, using Excel and commercial tools. Strong electrical and electronic component fundamentals required. ₹9,000/month, 4 Jan t...",
     "listing_id": 21973,
     "first_seen": "2027-01-01T10:03:26Z"
+  },
+  "12318-mindflix360-industry-launchpad-project-based-technology-internship": {
+    "id": "12318-mindflix360-industry-launchpad-project-based-technology-internship",
+    "title": "Mindflix360 Industry Launchpad – Project-Based Technology Internship",
+    "company": "Mindflix360 Technologies Pvt Ltd",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3 month",
+    "stipend_or_fee": "",
+    "deadline": "2027-01-11",
+    "total_positions": null,
+    "url": "https://vtu.internyet.in/internships/12318-mindflix360-industry-launchpad-project-based-technology-internship",
+    "raw_snippet": "Gain hands-on industry experience by working on real-world technology projects alongside Mindflix360's professional workforce. Develop practical skills, understand corporate workflows, and receive expert mentorship in your chosen technical...",
+    "listing_id": 19422,
+    "first_seen": "2027-01-02T10:50:23Z"
   }
 }
