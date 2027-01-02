@@ -24930,7 +24930,8 @@
     "url": "https://vtu.internyet.in/internships/12564-ai-ml-intern-industrial-iot-analytics-predictive-monitoring",
     "raw_snippet": "Apply machine learning to real-time IoT and power-plant telemetry: build data pipelines, anomaly-detection and forecasting models, and AI-powered reporting for Raylog's industrial monitoring platform.",
     "listing_id": 20468,
-    "first_seen": "2027-01-02T12:28:20Z"
+    "first_seen": "2027-01-02T12:28:20Z",
+    "missing": true
   },
   "552-steam-robotics-engineer": {
     "id": "552-steam-robotics-engineer",
